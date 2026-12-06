@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c08">
+<meta property="og:title" content="CK Olympik Trnava"><meta property="og:description" content="Cyklistický klub od roku 1993 – cestná a dráhová cyklistika, cyklokros, príprava mládeže."><meta property="og:image" content="pictures/spolocna.jpg"><link rel="icon" href="pictures/olympik_logo.png">
+<title>CK Olympik Trnava – cyklistický klub od roku 1993</title>
+<meta name="description" content="CK Olympik Trnava – cestná a dráhová cyklistika, cyklokros, príprava mládeže, organizátor pretekov Slovenského pohára.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050c08;--pan:#0b1710;--line:#1b3324;--g:#2ee66b;--lime:#b4f03c;--tx:#e9f4ed;--mut:#8ba698}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}html.lock{overflow:hidden}
+body{font:17px/1.65 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 40vw at 90% -10%,#0f8a3c45,transparent),radial-gradient(50vw 40vw at -10% 70%,#b4f03c12,transparent)}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:.98;text-transform:uppercase;font-weight:800}
+em{font-style:italic;color:var(--g)}a{color:var(--g)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding:0 1.2rem}
+.k{font:700 .9rem "Barlow Condensed";letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:.7rem}
+h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1.6rem}
+h3{font-size:1.8rem;margin:2.4rem 0 1rem}
+header{position:fixed;inset:0 0 auto;z-index:20;background:#050c08cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--g),var(--lime))}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem;position:relative}
+.bar img{height:42px;display:block}
+nav{display:flex;gap:.15rem;margin-left:auto}
+nav a{color:var(--tx);text-decoration:none;font:700 1.05rem "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;border-radius:99px;transition:background .2s,color .2s}
+nav a{line-height:1.2;padding:.36rem .8rem .5rem}/* písmo má nad veľkými písmenami viac miesta – opticky vycentrované v ovále */
+nav a:hover{background:#2ee66b22}nav a[aria-current]{background:var(--g);color:#04120a}
+#burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#ffffff0d;cursor:pointer;padding:0;place-items:center;align-content:center;gap:5px}
+#burger i{display:block;width:22px;height:2px;background:#fff;transition:transform .3s,opacity .2s}
+#burger.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger.x i:nth-child(2){opacity:0}#burger.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+section{display:none;padding-bottom:4rem}section.on{display:block}
+section:not(#domov){padding-top:7rem}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#050c08 center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050c08ee 8%,#050c0866 70%),linear-gradient(0deg,#050c08 2%,transparent 45%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hc{position:relative;padding-bottom:5.5rem;width:100%}
+.hero h1{font-size:clamp(3.6rem,14vw,10rem);max-width:9ch}
+.lead{max-width:32rem;font-size:1.2rem;color:#d3e6da;margin:1.2rem 0 1.6rem}
+.btn{display:inline-block;text-decoration:none;font:800 1.1rem "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;padding:.8rem 1.5rem;border-radius:99px;background:var(--lime);color:#04120a;margin:0 .6rem .6rem 0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #b4f03c55}.btn.gh{background:#ffffff12;color:var(--tx);border:1px solid #ffffff44}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:1.8rem}.stats b{display:block;font:800 clamp(2.4rem,6vw,4rem)/1 "Barlow Condensed";color:var(--lime)}.stats span{font-size:.95rem;color:var(--mut)}
+.soc{position:absolute;right:1.2rem;bottom:1.6rem;display:flex;gap:.6rem;z-index:2}
+.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0b1710cc;border:1px solid var(--g);transition:transform .25s,background .25s}
+.soc a:hover{transform:translateY(-4px) scale(1.08);background:var(--g)}.soc svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}.soc a:hover svg{stroke:#04120a}
+.socl{align-self:center;margin-right:.2rem;font:700 .9rem "Barlow Condensed";letter-spacing:.18em;text-transform:uppercase;color:var(--lime);text-shadow:0 1px 6px #000}
+.scr{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.about{padding:5rem 0 3rem;max-width:760px}.about p:last-child{font-size:1.25rem;color:#cfe3d6}
+.fb{display:grid;gap:2rem;padding:2rem 0 4rem;align-items:center}
+@media(min-width:860px){.fb{grid-template-columns:1fr 1fr}}
+.frame{position:relative;border-radius:22px;padding:10px;background:linear-gradient(145deg,#2ee66b66,#0b1710 40%,#b4f03c44);box-shadow:0 30px 80px #0f8a3c33}
+#fbw{position:relative;height:640px;border-radius:14px;overflow:hidden;background:#fff}
+#fbw iframe{display:block;width:100%;height:100%;border:0;margin:0 auto}
+#fbo{position:absolute;inset:0;z-index:3;display:none;align-items:flex-end;justify-content:center;padding:1rem;border:0;background:linear-gradient(0deg,#050c08cc,transparent 45%);cursor:pointer;font:700 1.05rem "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:#fff}
+#fbo span{padding:.6rem 1.1rem;border-radius:99px;background:var(--g);color:#04120a}
+.touch #fbo{display:flex}.touch #fbw.act #fbo{display:none}.touch #fbw:not(.act) iframe{pointer-events:none}
+.fbl{display:inline-block;margin-top:.8rem;font-weight:600;text-decoration:none}
+@media(max-width:860px){#fbw{height:560px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.card,.p,.coach,.poster{background:var(--pan);border:1px solid var(--line);border-radius:18px;transition:border-color .25s,box-shadow .25s}
+.card:hover,.p:hover,.poster:hover{border-color:var(--g);box-shadow:0 18px 50px #2ee66b22}
+.spot{position:relative;overflow:hidden}.spot:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#2ee66b2e,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}.spot:hover:before{opacity:1}
+.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,border-color .25s,box-shadow .25s}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;max-width:880px}
+.poster{display:block;padding:8px}.poster img{width:100%;display:block;border-radius:12px}
+.ph{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,#0f8a3c,#06301a);display:grid;place-items:center;font:800 3rem "Barlow Condensed";color:#ffffffcc;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.07)}
+.card .t{padding:.7rem .9rem}.card b{display:block;line-height:1.2}.card small{color:var(--mut)}
+.gh2{display:flex;align-items:baseline;gap:.8rem}.gh2 span{font:700 1rem Barlow;color:var(--mut)}
+.pc,.dc,.cc,.ch{border-radius:22px}.coach{display:grid;gap:1.6rem;padding:1.4rem;margin-bottom:1.2rem;align-items:start}
+@media(min-width:760px){.coach{grid-template-columns:190px 1fr}}
+.coach .ph{border-radius:16px;width:190px;max-width:100%;box-shadow:0 0 0 2px var(--g),0 14px 40px #2ee66b33}
+.coach h4{font-size:2rem}.coach .r{color:var(--lime);font-weight:600;margin:.3rem 0 .8rem}
+blockquote{margin-top:1rem;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--g);color:var(--mut);font-style:italic}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.num div{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:1.2rem}.num b{display:block;font:800 3.4rem/1 "Barlow Condensed";color:var(--lime)}.num span{color:var(--mut)}
+.mt{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:1rem}
+.mt button{flex:none;font:700 1.05rem "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;padding:.5rem 1rem;border-radius:99px;border:1px solid var(--line);background:var(--pan);color:var(--tx);cursor:pointer}
+.mt button.on{background:var(--g);color:#04120a;border-color:var(--g)}
+.calw{display:grid;gap:1.4rem;justify-items:center;max-width:760px;margin:0 auto}.calw>.cal{width:100%;max-width:520px}.calw>.el{width:100%}
+#cal .mt{justify-content:center;max-width:760px;margin-left:auto;margin-right:auto}#cal .cal h3{text-align:center}#cal .cal .hint{text-align:center}
+.cal{padding:1.1rem}.cal h3{margin:0 0 .8rem;font-size:2rem}.cal .hint{margin-top:.8rem;font-size:.88rem;color:var(--mut)}
+.mt{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem .1rem .8rem;margin-bottom:.6rem}
+.mt button{flex:none;font:700 1.05rem "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;padding:.5rem 1.1rem;border-radius:99px;color:var(--tx);cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{font:700 .8rem Barlow;color:var(--mut);text-align:center;font-style:normal}
+.d{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;color:#ffffff66;font:700 1.05rem "Barlow Condensed";position:relative;border:0;background:transparent}
+.d.ev{color:var(--tx);background:#2ee66b24;border:1px solid #2ee66b88;cursor:pointer;transition:transform .15s,background .2s}.d.ev:hover{transform:scale(1.1);background:#2ee66b55}
+.d.ev.past{opacity:.8}
+.d u{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.d.sel{background:var(--g);color:#04120a;opacity:1}.d.sel u{background:#04120a}
+.el{display:grid;gap:.8rem}
+.pn{display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem 1rem;align-items:start;padding:1rem 1.2rem}
+.pn.past{opacity:.85}.pn .dt{font:800 1.6rem/1.1 "Barlow Condensed"}.pn .tg{grid-column:1;color:var(--lime);font-weight:600;font-size:.95rem}
+.pn h4{font-size:1.6rem}.pn .c{color:var(--mut)}.pn>div{grid-row:1/3;grid-column:2}
+.none{color:var(--mut);padding:1rem 0}.clr{background:none;border:0;color:var(--lime);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:640px){.pn{grid-template-columns:5.2rem 1fr}.pn .dt{font-size:1.35rem}}
+.p{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;align-items:center;padding:1.1rem;margin-bottom:.9rem}
+.lg{display:block;background:#fff;border-radius:14px;padding:.8rem 1rem;height:110px;overflow:hidden}.lg img{display:block;width:100%;height:100%;object-fit:contain}.p h4{font-size:1.5rem;margin-bottom:.3rem}
+@media(max-width:640px){.p{grid-template-columns:1fr}.lg{height:96px}}
+details{background:var(--pan);border:1px solid var(--line);border-radius:18px;margin-bottom:.8rem;overflow:hidden}
+summary{cursor:pointer;padding:1rem 1.3rem;font:800 1.5rem "Barlow Condensed";text-transform:uppercase}summary:hover{color:var(--g)}
+.dl{padding:0 1.3rem 1rem}.dl a{display:block;padding:.55rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--tx);transition:color .2s,padding .2s}.dl a:hover{color:var(--lime);padding-left:.5rem}
+.ct{display:grid;gap:2rem}@media(min-width:860px){.ct{grid-template-columns:1fr 1fr}}
+.ct iframe{width:100%;height:420px;border:0;border-radius:18px;filter:grayscale(.6) invert(.9) hue-rotate(90deg)}
+.ct h3{margin:1.4rem 0 .4rem;font-size:1.5rem;color:var(--lime)}.ct a{font-weight:600}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 2rem;background:linear-gradient(180deg,transparent,#0b1710)}
+.logos{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:1rem;width:max-content;animation:mq 45s linear infinite}.logos:hover .track{animation-play-state:paused}@keyframes mq{to{transform:translateX(calc(-50% - .5rem))}}
+.logos a{flex:none;display:block;width:160px;height:74px;background:#fff;border-radius:12px;padding:.55rem .8rem;overflow:hidden;transition:transform .25s}.logos a:hover{transform:translateY(-4px)}.logos img{display:block;width:100%;height:100%;object-fit:contain}
+.cp{margin-top:1.5rem;font-size:.9rem;color:var(--mut)}.cp a{color:var(--lime)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.tilt.rv.in{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s,transform .2s,border-color .25s,box-shadow .25s}
+#lbx{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:#0b1710cc;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+@media(max-width:860px){
+#burger{display:grid}
+nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:#050c08f7;border-bottom:1px solid var(--g);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s,visibility .35s}
+nav.open{max-height:80vh;visibility:visible}
+nav a{font-size:1.5rem;padding:1rem 1.4rem;border-radius:0;border-top:1px solid var(--line)}
+.hero{min-height:92svh}.hc{padding-bottom:6rem}.cards{grid-template-columns:repeat(2,1fr);gap:.7rem}.logos a{width:120px;height:58px}
+.coach .ph{margin:auto;width:170px}.cg{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.scr{animation:none}.rv{opacity:1;transform:none;transition:none}.tilt{transform:none}}
+
+/* ===== LIQUID GLASS + FLOAT ===== */
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:orb 22s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:8vh;background:#2ee66b}
+.orbs i:nth-child(2){width:36vw;height:36vw;right:-10vw;top:45vh;background:#b4f03c;opacity:.3;animation-delay:-8s}
+.orbs i:nth-child(3){width:30vw;height:30vw;left:35vw;bottom:-12vw;background:#0f8a3c;animation-delay:-14s}
+@keyframes orb{to{transform:translate(8vw,-10vh) scale(1.2)}}
+#prog{position:fixed;top:0;bottom:auto;height:3px;z-index:40}
+.card,.p,.coach,.poster,.num div,details,.cal,.pn,.frame,.gi,.soc a,.mt button,.btn.gh,.pc,.dc,.cc,.ch{position:relative;background:linear-gradient(135deg,#ffffff26,#ffffff0b 45%,#2ee66b1a);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff70,inset 0 -1px 0 #ffffff14,inset 0 0 26px #ffffff0d,0 24px 60px #000000a6,0 4px 14px #00000066}
+.pc:after,.dc:after,.cc:after,.ch:after,.card:after,.p:after,.coach:after,.poster:after,.num div:after,details:after,.cal:after,.pn:after,.frame:after,.gi:after,.soc a:after,.btn.gh:after,header:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ffffffb3,#ffffff0d 38%,#ffffff0d 62%,#b4f03c80);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pc:hover,.dc:hover,.card:hover,.p:hover,.poster:hover,.gi:hover{border-color:#2ee66b99;box-shadow:inset 0 1px 0 #ffffff90,0 30px 70px #2ee66b3a,0 4px 14px #00000066}
+.btn.gh:hover{box-shadow:inset 0 1px 0 #ffffff90,0 10px 30px #2ee66b44}
+.btn:not(.gh){box-shadow:inset 0 1px 0 #ffffffb3,inset 0 -8px 14px #00000022,0 12px 34px #b4f03c55}
+.mt button.on{background:var(--g);box-shadow:0 8px 24px #2ee66b55}
+.details,details{margin-bottom:1rem}
+header{inset:12px 12px auto;max-width:1180px;margin:0 auto;border-radius:28px;background:linear-gradient(135deg,#ffffff2b,#ffffff0d);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);border:1px solid #ffffff2b;box-shadow:inset 0 1px 0 #ffffff70,0 18px 50px #000000aa}
+.bar{padding:.5rem 1rem}
+.card{overflow:hidden}
+.card .t{position:absolute;left:8px;right:8px;bottom:8px;padding:.45rem .75rem;border-radius:14px;background:#050c0870;-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff55;z-index:2}
+.card b{font-size:.98rem}.card small{font-size:.82rem}
+.lg{box-shadow:inset 0 0 0 1px #ffffff55,0 8px 24px #00000055}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.1rem;margin-bottom:3rem}
+.gi{padding:6px;border-radius:22px;cursor:zoom-in;color:var(--tx);font:inherit;text-align:left;display:block}
+.gi img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px;display:block;transition:transform .5s}.gi:hover img{transform:scale(1.04)}
+.gi{overflow:hidden}.gi.big{grid-column:span 2;grid-row:span 2;display:grid}.gi.big img{aspect-ratio:auto;height:100%;align-self:stretch;object-position:center}
+.gi span{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);padding:.3rem .7rem;border-radius:12px;font-size:.88rem;background:#050c0875;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffff30;z-index:2}
+#lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#050c08b8;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);cursor:zoom-out}#lb.on{display:grid}
+#lb img{max-width:92vw;max-height:88vh;border-radius:22px;border:1px solid #ffffff40;box-shadow:0 40px 100px #000}
+@keyframes fl{50%{translate:0 -9px}}
+.card,.poster,.p,.coach,.num div,.frame,.soc a,.gi,.btn,.dc,.cc{animation:fl 7s ease-in-out infinite}
+.card:nth-child(2n),.poster:nth-child(2n),.num div:nth-child(2n),.gi:nth-child(2n){animation-duration:8.5s;animation-delay:-3s}
+.card:nth-child(3n),.gi:nth-child(3n){animation-duration:6.2s;animation-delay:-1.5s}
+.coach:nth-child(2n),.p:nth-child(2n){animation-delay:-3.5s}
+@media(max-width:860px){
+header{inset:max(10px,env(safe-area-inset-top)) 10px auto}
+nav{top:calc(100% + 10px);border:0;border-radius:24px;background:#0b1710f7}
+nav.open{border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff70,0 24px 60px #000000b0}
+nav a:first-child{border-top:0}
+.gal{grid-template-columns:repeat(2,1fr);gap:.7rem}
+.card .t{left:5px;right:5px;bottom:5px;padding:.35rem .55rem}
+}
+@media(prefers-reduced-motion:reduce){.card,.poster,.p,.coach,.num div,.frame,.soc a,.gi,.btn,.orbs i,.pc,.dc,.cc,.ch,.about{animation:none!important}}
+
+/* ===== V3: karty a sklo (rozloženie zarovnané doľava) ===== */
+.k{margin-bottom:.6rem}
+.glass{position:relative;background:linear-gradient(135deg,#ffffff26,#ffffff0b 45%,#2ee66b1a);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);border:1px solid #ffffff26;border-radius:26px;box-shadow:inset 0 1px 0 #ffffff70,inset 0 0 26px #ffffff0d,0 24px 60px #000000a6}
+.glass:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ffffffb3,#ffffff0d 38%,#ffffff0d 62%,#b4f03c80);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hc{padding-top:7rem}
+#gl{opacity:.8}
+.about{max-width:820px;margin:-3.2rem 0 3rem;padding:1.6rem 2rem;z-index:3;animation:fl 7s ease-in-out infinite}
+.about p:last-child{font-size:1.15rem;color:#e0efe6;margin:0}
+.fbw{padding:1rem 0 3rem}
+.fbw .frame{max-width:520px}
+.posters{max-width:1000px;display:flex;flex-wrap:wrap;gap:1.4rem}
+.posters .poster{flex:0 1 300px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(190px,200px))}
+.num{max-width:900px;margin:0 0 2rem}
+.mt{flex-wrap:wrap;overflow:visible}
+/* grafy */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem;margin:0 0 2.5rem;max-width:1100px}
+.ch{padding:1.4rem 1rem;display:grid;justify-items:center;gap:.8rem;animation:fl 8s ease-in-out infinite}
+.ch:nth-child(2){animation-delay:-3s}.ch:nth-child(3){animation-delay:-5s}
+.ch h4{font-size:1.5rem}
+.dn{position:relative;width:200px;height:200px}.dn svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dn circle{fill:none;stroke-width:26;transition:stroke-width .2s,opacity .2s;cursor:pointer}
+.dn circle:hover,.dn circle.hl{stroke-width:32}.dn.dim circle:not(.hl){opacity:.35}
+.dn .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.dn .mid b{font:800 2.6rem/1 "Barlow Condensed";color:var(--lime)}.dn .mid span{font-size:.8rem;color:var(--mut);max-width:90px}
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .9rem;font-size:.88rem;color:var(--mut)}
+.lgd span{display:inline-flex;align-items:center;gap:.35rem}.lgd i{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* partneri / dokumenty / kontakt ako karty */
+.pg{display:flex;flex-wrap:wrap;gap:1.2rem;margin-bottom:1rem}.pg>*{flex:0 1 260px}
+.pc{padding:1rem;display:grid;gap:.8rem;align-content:start;text-align:center;color:var(--tx);text-decoration:none;animation:fl 7s ease-in-out infinite}
+.pc:nth-child(2n){animation-delay:-3s;animation-duration:8.5s}.pc:nth-child(3n){animation-delay:-1.5s}
+.pc .lg{height:130px}
+.pc h4{font-size:1.5rem}.pc p{color:#cfe3d6;font-size:.98rem}
+.pc .go{font:800 1rem "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.dc{padding:1.3rem 1rem;display:grid;gap:.6rem;justify-items:center;align-content:start;color:var(--tx);text-decoration:none;min-height:150px}
+.dc .ext{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#2ee66b,#0f8a3c);color:#04120a;font:800 1.15rem "Barlow Condensed";letter-spacing:.05em;box-shadow:inset 0 1px 0 #ffffff80,0 8px 20px #2ee66b44}
+.dc b{line-height:1.25}.dc small{color:var(--lime);font-weight:600}
+.cc{padding:1.4rem 1.2rem;display:grid;gap:.4rem;align-content:start;justify-items:center}
+.cc h3{margin:0;font-size:1.7rem;color:var(--lime)}
+.cc.map{padding:8px;grid-column:1/-1}.cc.map iframe{width:100%;height:380px;border:0;border-radius:20px;filter:grayscale(.6) invert(.9) hue-rotate(90deg)}
+.ct{max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:1.2rem}
+/* sponzori vždy dole – pohyblivý pás */
+footer{padding:2rem 0}
+.logos a{width:150px;height:70px}
+@media(max-width:860px){
+.about{margin-top:-2.4rem;padding:1.2rem}
+.cards{grid-template-columns:repeat(2,1fr)}
+.posters .poster{flex:0 1 340px;width:100%}
+.logos a{width:120px;height:58px}
+.hc{padding-top:6rem}
+}
+.pc,.dc,.cc,.ch,.about{--x:0}
+/* ===== MOBIL: odľahčená verzia (bez desiatok rozmazaných vrstiev a nekonečných animácií – inak stránka seká) ===== */
+@media(max-width:860px),(pointer:coarse){
+.card,.p,.coach,.poster,.num div,details,.cal,.pn,.frame,.gi,.soc a,.mt button,.btn.gh,.pc,.dc,.cc,.ch,.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,#1b2d22,#0d1a12 55%,#11301c);box-shadow:inset 0 1px 0 #ffffff40,0 12px 30px #00000080}
+.card .t,.gi span{-webkit-backdrop-filter:none;backdrop-filter:none;background:#050c08d9}
+.card,.poster,.p,.coach,.num div,.frame,.soc a,.gi,.btn,.dc,.cc,.pc,.ch,.about,.orbs i{animation:none}
+.orbs i{filter:blur(50px)}
+.mt button.on{background:var(--g)}
+}
+/* ===== MOBIL/TABLET: hero bez prekrývania – ikonky pod textom, 3D koleso vo vlastnom riadku ===== */
+@media(max-width:860px){
+.hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
+.hc{padding-bottom:1.6rem}
+.soc{position:static;width:100%;max-width:1180px;margin:0 auto;padding:0 1.2rem 2.2rem;justify-content:flex-start;flex-wrap:wrap}
+.about{margin-top:1.6rem}
+}
+@media(max-width:640px){.pg>*{flex:1 1 100%}}
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){
+#gl{position:relative;inset:auto;order:2;flex:none;height:min(64vw,250px);margin:-.4rem 0 .4rem}
+.hc{order:1}.soc{order:3;justify-content:center}
+.stats{gap:1rem 2rem}.stats>div{min-width:0}
+}
+@media(hover:none){.btn:hover,.soc a:hover,.logos a:hover,.d.ev:hover,.card:hover .ph img,.gi:hover img{transform:none}.soc a:hover{background:#0b1710cc}.soc a:hover svg{stroke:#fff}}
+</style>
+</head>
+<body>
+<div class="orbs"><i></i><i></i><i></i></div><div id="prog"></div>
+<header><div class="bar"><a href="#domov" aria-label="Domov"><img id="logo" alt="CK Olympik" src="pictures/olympik_logo.png"></a><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button><nav id="nav" aria-label="Hlavná navigácia"></nav></div></header>
+<main>
+<section id="domov">
+ <div class="hero" id="hero"><canvas id="gl" aria-hidden="true"></canvas>
+  <div class="w hc"><p class="k">Cyklistický klub od roku 1993</p><h1>Olympik <em>Trnava</em></h1>
+   <p class="lead">Cestná a dráhová cyklistika, cyklokros a príprava mládeže v Trnave.</p>
+   <div><a class="btn" href="#kalendar">Kalendár pretekov</a><a class="btn gh" href="#tim">Realizačný tím</a></div>
+   <div class="stats" id="stats"></div></div>
+  <div class="soc" id="soc"></div></div>
+ <div class="w">
+  <div class="about glass rv"><p class="k">O nás</p><p id="about"></p></div>
+  <div class="fbw rv"><p class="k">Novinky</p><h2>Aktuálne <em>z klubu</em></h2>
+   <div class="frame"><div id="fbw"><button id="fbo" type="button"><span>Ťukni a prezeraj príspevky</span></button></div></div><a class="fbl" id="fbl" target="_blank" rel="noopener">Otvoriť stránku na Facebooku →</a></div>
+  <p class="k">Plagáty</p><h2>Pridaj sa <em>k nám</em></h2><div class="posters" id="posters"></div>
+ </div>
+</section>
+<section id="kalendar"><div class="w"><p class="k">Preteky</p><h2>Kalendár <em>pretekov</em></h2><div id="cal"></div></div></section>
+<section id="tim"><div class="w"><p class="k">Ľudia za klubom</p><h2>Realizačný <em>tím</em></h2><div id="team"></div></div></section>
+<section id="clenovia"><div class="w"><p class="k">Pelotón</p><h2>Naši <em>členovia</em></h2><div class="num" id="num"></div><div class="charts" id="charts"></div><div id="mem"></div></div></section>
+<section id="partneri"><div class="w"><p class="k">Podporujú nás</p><h2>Naši <em>partneri</em></h2><div id="par"></div></div></section>
+<section id="dokumenty"><div class="w"><p class="k">Archív</p><h2>Na <em>stiahnutie</em></h2><div id="docs"></div></div></section>
+<section id="kontakt"><div class="w"><p class="k">Ozvite sa</p><h2>Kon<em>takt</em></h2>
+ <div class="ct" id="ct"></div></div>
+</section>
+</main>
+<footer><div class="w"><p class="k">Partneri klubu</p><div class="logos" id="logos"></div>
+<p class="cp">© <span id="yr"></span> CK Olympik · web by <a href="https://webboyz.sk">Web_Boyz</a></p></div></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Fotografia"><button id="lbx" type="button" aria-label="Zavrieť">✕</button><img alt=""></div><noscript><p style="padding:6rem 1rem">Pre zobrazenie webu povoľte JavaScript.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Obsah webu sa načítava z priečinka content/ (upravuje sa cez /admin). Cesty k obrázkom sú relatívne k webu.
+let sv=0,ls=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const U=p=>p?String(p).replace(/^\/+/,""):"";
+const NAV=[["domov","Domov"],["kalendar","Kalendár"],["tim","Realizačný tím"],["clenovia","Členovia"],["partneri","Partneri"],["dokumenty","Na stiahnutie"],["kontakt","Kontakt"]];
+const ini=n=>String(n).split(" ").map(w=>w[0]).slice(0,2).join("");
+const ph=(n,f)=>`<div class="ph">${esc(ini(n))}${f?`<img src="${esc(U(f))}" alt="${esc(n)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+const IC={fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'};
+const group=(L,k)=>{const m=new Map();L.forEach(x=>{const g=x[k]||"";m.has(g)||m.set(g,[]);m.get(g).push(x)});return [...m]};
+const MS=["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"];
+
+Promise.all(["settings","posters","partners","calendar","team","members","docs","seasons"].map(n=>fetch("content/"+n+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(n);return r.json()})))
+ .then(init).catch(err=>{console.error(err);document.body.insertAdjacentHTML("afterbegin",'<p style="position:relative;z-index:99;margin:6rem 1rem;padding:1rem;border:1px solid #2ee66b;border-radius:12px">Obsah webu sa nepodarilo načítať. Skúste stránku obnoviť.</p>')});
+
+function init([S,PO,PA,CA,TE,ME,DO,SE]){
+ const soc=(k,t,u)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${t}"><svg viewBox="0 0 24 24">${IC[k]}</svg></a>`:"";
+ const socials=soc("fb","Facebook",S.social?.facebook)+soc("ig","Instagram",S.social?.instagram);
+ $("#logo").src=U(S.logo)||"pictures/olympik_logo.png";
+ $("#hero").style.backgroundImage=`url(${U(S.hero_image)||"pictures/spolocna.jpg"})`;
+ $("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-p="${n[0]}">${n[1]}</a>`).join("");
+ $("#soc").innerHTML=socials?`<span class="socl">Sleduj nás:</span>`+socials:"";
+ FBURL=S.social?.facebook||"";if(FBURL)$("#fbl").href=FBURL;else{$(".fbw .frame").remove();$("#fbl").remove()}
+ $("#about").textContent=S.about||"";
+ $("#yr").textContent=new Date().getFullYear();
+
+ // kalendár
+ const pd=t=>{const[y,m,d]=t.split("-").map(Number);return new Date(y,m-1,d)};
+ const EV=(CA.items||[]).filter(e=>e.date).map(e=>{const a=pd(e.date),b=e.date_to?pd(e.date_to):a;return{...e,a,b:b<a?a:b}}).sort((x,y)=>x.a-y.a);
+ const keys=[...new Set(EV.flatMap(e=>{const r=[];for(let d=new Date(e.a.getFullYear(),e.a.getMonth(),1);d<=e.b;d.setMonth(d.getMonth()+1))r.push(d.getFullYear()*12+d.getMonth());return r}))].sort((a,b)=>a-b);
+ const today=new Date();today.setHours(0,0,0,0);const tk=today.getFullYear()*12+today.getMonth();
+ let cur=keys.find(k=>k>=tk)??keys[keys.length-1],day=null;
+ const multiY=new Set(keys.map(k=>Math.floor(k/12))).size>1;
+ const fd=e=>{const a=e.a,b=e.b;if(+a==+b)return`${a.getDate()}.${a.getMonth()+1}.`;return a.getMonth()==b.getMonth()?`${a.getDate()}.–${b.getDate()}.${b.getMonth()+1}.`:`${a.getDate()}.${a.getMonth()+1}.–${b.getDate()}.${b.getMonth()+1}.`};
+ const cal=()=>{if(cur==null){$("#cal").innerHTML='<p class="none">Kalendár pretekov zatiaľ nemáme zverejnený.</p>';return}
+  const y=Math.floor(cur/12),m=cur%12,n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,m1=new Date(y,m,1),m2=new Date(y,m,n);
+  let g=["Po","Ut","St","Št","Pi","So","Ne"].map(x=>`<i class="wd">${x}</i>`).join("")+"<span></span>".repeat(off);
+  for(let i=1;i<=n;i++){const d=new Date(y,m,i);g+=EV.some(e=>d>=e.a&&d<=e.b)?`<button class="d ev${day===i?" sel":""}${d<today?" past":""}" data-d="${i}" aria-pressed="${day===i}" aria-label="${i}. ${MS[m]}">${i}<u></u></button>`:`<span class="d">${i}</span>`}
+  let L=EV.filter(e=>e.b>=m1&&e.a<=m2);if(day){const d=new Date(y,m,day);L=L.filter(e=>d>=e.a&&d<=e.b)}
+  $("#cal").innerHTML=`<div class="mt" role="tablist">${keys.map(k=>`<button class="glassbtn${k==cur?" on":""}" data-k="${k}">${MS[k%12]}${multiY?" "+String(Math.floor(k/12)).slice(2):""}</button>`).join("")}</div>
+  <div class="calw"><div class="cal"><h3>${MS[m]} ${y}</h3><div class="cg">${g}</div><p class="hint">${day?`Zobrazený ${day}. ${MS[m].toLowerCase()} · <button class="clr" data-clear>zobraziť celý mesiac</button>`:"Klikni na zvýraznený deň a uvidíš, kde sa pretekalo."}</p></div>
+  <div class="el">${L.map(e=>`<article class="pn${e.b<today?" past":""}"><b class="dt">${fd(e)}</b><span class="tg">${esc(e.type)}</span><div><h4>${esc(e.place)}</h4><span class="c">${esc(e.category)}</span></div></article>`).join("")||'<p class="none">V tomto mesiaci nie sú preteky.</p>'}</div></div>`};
+ $("#cal").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k){cur=+b.dataset.k;day=null}else if(b.dataset.d){day=day===+b.dataset.d?null:+b.dataset.d}else if("clear"in b.dataset)day=null;else return;cal()};
+ cal();
+
+ // plagáty
+ $("#posters").innerHTML=(PO.items||[]).map(p=>p.link?`<a class="poster tilt spot rv" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(U(p.image))}" alt="${esc(p.title)}"></a>`:`<button class="poster tilt spot rv" data-s="${esc(U(p.image))}" aria-label="${esc(p.title)}" style="cursor:zoom-in;color:inherit"><img src="${esc(U(p.image))}" alt="${esc(p.title)}"></button>`).join("");
+
+ // tím
+ $("#team").innerHTML=group(TE.people||[],"group").map(([t,L])=>`<h3>${esc(t)}</h3>`+L.map(c=>`<article class="coach spot rv">${ph(c.name,c.photo)}<div><h4>${esc(c.name)}</h4><p class="r">${esc(c.role)}</p><p>${esc(c.bio)}</p>${c.quote?`<blockquote>„${esc(c.quote)}“</blockquote>`:""}</div></article>`).join("")).join("");
+
+ // členovia
+ const cats=ME.categories||[],clubs=c=>c.members.some(m=>m.club),names=new Set();
+ cats.filter(c=>!clubs(c)).forEach(c=>c.members.forEach(m=>names.add(m.name)));
+ $("#num").innerHTML=[[cats.filter(c=>!clubs(c)).reduce((s,c)=>s+c.members.length,0),"členov v klube"],[cats.filter(c=>!clubs(c)).length,"kategórií"],[EV.length,"pretekov v kalendári"],[(PA.items||[]).length,"partnerov"]].map(x=>`<div class="rv"><b data-n="${x[0]}">0</b><span>${x[1]}</span></div>`).join("");
+ // aj prázdne kategórie (napr. U23) ostanú viditeľné, aby sa do nich dal v admine kedykoľvek pridať člen
+ $("#mem").innerHTML=cats.map(c=>!c.members.length?`<h3 class="gh2">${esc(c.name)}<span>0</span></h3><p class="none">V tejto kategórii zatiaľ nikto nie je.</p>`:`<h3 class="gh2">${esc(c.name)}<span>${c.members.length}</span></h3><div class="cards">${c.members.map(m=>`<div class="card tilt spot rv">${ph(m.name,m.photo)}<div class="t"><b>${esc(m.name)}</b><small>${m.club?"Klub: "+esc(m.club):m.female?"Pretekárka":"Pretekár"}</small></div></div>`).join("")}</div>`).join("");
+
+ // grafy
+ const PAL=n=>Array.from({length:n},(_,i)=>`hsl(${Math.round(150-i*(95/Math.max(n-1,1)))} ${70+i%2*10}% ${48+(i%3)*7}%)`);
+ const donut=(title,data,unit)=>{data=data.filter(d=>d[1]>0);if(!data.length)return"";const tot=data.reduce((s,d)=>s+d[1],0),col=PAL(data.length),r=70,C=2*Math.PI*r;let o=0;
+  const seg=data.map((d,i)=>{const l=d[1]/tot*C,s=`<circle cx="100" cy="100" r="${r}" stroke="${col[i]}" stroke-dasharray="${Math.max(l-2,.5)} ${C-Math.max(l-2,.5)}" stroke-dashoffset="${-o}" data-i="${i}"><title>${esc(d[0])}: ${d[1]}</title></circle>`;o+=l;return s}).join("");
+  return`<div class="ch glass rv"><h4>${esc(title)}</h4><div class="dn"><svg viewBox="0 0 200 200">${seg}</svg><div class="mid"><b data-n="${tot}">0</b><span>${esc(unit)}</span></div></div><div class="lgd">${data.map((d,i)=>`<span data-i="${i}"><i style="background:${col[i]}"></i>${esc(d[0])} (${d[1]})</span>`).join("")}</div></div>`};
+ const mc=cats.filter(c=>!clubs(c)&&c.members.length).map(c=>[c.name,c.members.length]);
+ const all=cats.filter(c=>!clubs(c)).flatMap(c=>c.members);
+ const dis=[...EV.reduce((m,e)=>m.set(e.discipline||"Ostatné",(m.get(e.discipline||"Ostatné")||0)+1),new Map())];
+ const SS=(SE.items||[]).filter(s=>s.season).sort((x,y)=>String(x.season).localeCompare(String(y.season)));
+ const medals=SS.map(s=>[s.season,(+s.gold||0)+(+s.silver||0)+(+s.bronze||0)]);
+ const races=SS.map(s=>[s.season,+s.races||0]);
+ $("#charts").innerHTML=donut("Členovia podľa kategórií",mc,"členov")+donut("Chlapci a dievčatá",[["Chlapci",all.filter(m=>!m.female).length],["Dievčatá",all.filter(m=>m.female).length]],"pretekárov")+donut("Preteky podľa disciplíny",dis,"pretekov v kalendári")+donut("Úspechy podľa sezón",medals,"medailí")+donut("Počet pretekov podľa sezón",races,"pretekov");
+ document.querySelectorAll(".dn,.lgd").forEach(e=>{const box=e.closest(".ch"),f=(i,on)=>{const d=box.querySelector(".dn");d.classList.toggle("dim",on);box.querySelectorAll(`[data-i="${i}"]`).forEach(x=>x.classList.toggle("hl",on&&x.tagName=="circle"))};
+  e.addEventListener("pointerover",ev=>{const t=ev.target.closest("[data-i]");if(t)f(t.dataset.i,true)});e.addEventListener("pointerout",ev=>{const t=ev.target.closest("[data-i]");if(t)f(t.dataset.i,false)})});
+
+ // partneri
+ const lvl=n=>n=="Partner"?"Partneri":n;
+ $("#par").innerHTML=group(PA.items||[],"level").map(([t,L])=>`<h3>${esc(lvl(t))}</h3><div class="pg">`+L.map(p=>{const im=`<span class="lg"><img src="${esc(U(p.logo))}" alt="${esc(p.name)}" loading="lazy"></span>`,body=`${im}<h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>${p.url?'<span class="go">Navštíviť web →</span>':""}`;return p.url?`<a class="pc tilt spot rv" href="${esc(p.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="pc tilt spot rv">${body}</div>`}).join("")+`</div>`).join("");
+ {const l=(PA.items||[]).filter(p=>p.logo).map(p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.name)}"><img src="${esc(U(p.logo))}" alt="${esc(p.name)}"></a>`:`<a title="${esc(p.name)}"><img src="${esc(U(p.logo))}" alt="${esc(p.name)}"></a>`).join("");$("#logos").innerHTML=`<div class="track">${l}<span style="display:contents" aria-hidden="true">${l}</span></div>`}
+
+ // dokumenty
+ $("#docs").innerHTML=(DO.groups||[]).map(g=>`<h3>${esc(g.title)}</h3><div class="pg">${(g.files||[]).map(d=>{const f=/^https?:/.test(d.file)?d.file:U(d.file),x=(f.split(".").pop()||"").slice(0,4).toUpperCase();return`<a class="dc tilt spot rv" href="${esc(f)}" target="_blank" rel="noopener" ${/^(zip|doc|docx|xls|xlsx)$/i.test(x)?"download":""}><span class="ext">${esc(x)}</span><b>${esc(d.title)}</b><small>${x=="ZIP"?"Stiahnuť":"Otvoriť / stiahnuť"}</small></a>`}).join("")}</div>`).join("");
+
+ // kontakt
+ const B=S.billing||{};
+ $("#ct").innerHTML=`<div class="cc glass tilt spot rv"><h3>Adresa</h3><p>${esc(S.address)}</p></div>`+(S.contacts||[]).map(c=>`<div class="cc glass tilt spot rv"><h3>${esc(c.name)}</h3><p>${c.phone?`Tel.: <a href="tel:${esc(String(c.phone).replace(/\s/g,""))}">${esc(c.phone)}</a><br>`:""}${c.email?`E-mail: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}</p></div>`).join("")+(B.ico||B.dic||B.account?`<div class="cc glass tilt spot rv"><h3>Fakturačné údaje</h3><p>${B.ico?`IČO: ${esc(B.ico)}<br>`:""}${B.dic?`DIČ: ${esc(B.dic)}<br>`:""}${B.account?`Č. ú.: ${esc(B.account)}`:""}</p></div>`:"")+`<div class="cc map glass rv"><iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?width=100%25&height=380&hl=sk&q=${encodeURIComponent(S.address||"Hospodárska 70, Trnava")}+(CK%20Olympik)&t=&z=14&ie=UTF8&iwloc=B&output=embed"></iframe></div>`;
+
+ // hero štatistiky + galéria
+ const yrs=new Date().getFullYear()-(S.founded||1993);
+ $("#stats").innerHTML=[{value:yrs,label:"rokov v cyklistike"},...(S.stats||[])].map(x=>`<div><b data-n="${+x.value}">0</b><span>${esc(x.label)}</span></div>`).join("");
+ const lb=$("#lb");let lbFrom=null;
+ const lbClose=()=>{if(!lb.classList.contains("on"))return;lb.classList.remove("on");document.documentElement.classList.remove("lock");lbFrom&&lbFrom.focus()};
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){lbFrom=b;const i=lb.querySelector("img");i.src=b.dataset.s;i.alt=b.getAttribute("aria-label")||"";lb.classList.add("on");document.documentElement.classList.add("lock");$("#lbx").focus()}});
+ lb.onclick=lbClose;
+ addEventListener("keydown",e=>{if(e.key==="Escape")lbClose()});
+ route0();start3d();
+}
+// ===== FACEBOOK – živý feed stránky =====
+// Oficiálny Page Plugin od Facebooku: zobrazuje vždy najnovšie príspevky stránky, nič netreba ručne aktualizovať.
+// Šírka sa počíta podľa skutočnej šírky boxu (FB povoľuje 180–500 px), takže sa na mobile nič neoreže.
+let FBURL="",fbW=0,fbT;
+const TOUCH=matchMedia("(hover:none),(pointer:coarse)").matches;if(TOUCH)document.documentElement.classList.add("touch");
+function fbLoad(force){const fbw=$("#fbw");if(!FBURL||!fbw||!$("#domov").classList.contains("on"))return;
+ const w=Math.max(180,Math.min(500,Math.floor(fbw.clientWidth))),h=fbw.clientHeight;if(!w||!h||(!force&&Math.abs(w-fbW)<20))return;fbW=w;
+ let f=fbw.querySelector("iframe");if(!f){f=document.createElement("iframe");f.title="Facebook – CK Olympik Trnava";f.loading="lazy";f.allow="encrypted-media";f.setAttribute("scrolling","no");fbw.prepend(f)}
+ f.style.width=w+"px";f.src="https://www.facebook.com/plugins/page.php?href="+encodeURIComponent(FBURL)+"&tabs=timeline&width="+w+"&height="+h+"&small_header="+(w<400)+"&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=sk_SK&_="+Date.now()}
+function fbSetup(){const fbw=$("#fbw");if(!fbw)return;
+ addEventListener("resize",()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad(),400)});
+ // obnovenie feedu každých 15 min, ak je web otvorený a človek s feedom práve nepracuje
+ setInterval(()=>{if(!document.hidden&&!fbw.classList.contains("act"))fbLoad(true)},9e5);
+ // mobil: feed nezachytáva posúvanie stránky; aktivuje sa až ťuknutím a po odscrollovaní preč sa znovu uzamkne
+ const lock=()=>fbw.classList.remove("act");
+ $("#fbo").onclick=()=>fbw.classList.add("act");
+ if("IntersectionObserver"in window)new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)lock()})).observe(fbw);
+ document.addEventListener("touchstart",e=>{if(!fbw.contains(e.target))lock()},{passive:true})}
+function route0(){
+fbSetup();
+// smerovanie + menu
+function route(){const h=(location.hash||"#domov").slice(1),id=NAV.some(n=>n[0]==h)?h:"domov";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));
+ document.querySelectorAll("nav a").forEach(a=>a.dataset.p==id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ scrollTo({top:0,left:0,behavior:"instant"});
+ const nm=NAV.find(n=>n[0]==id)[1];document.title=id=="domov"?"CK Olympik Trnava – cyklistický klub od roku 1993":nm+" – CK Olympik Trnava";
+ if(id=="domov")requestAnimationFrame(()=>fbLoad())}
+addEventListener("hashchange",route);route();
+const bg=$("#burger"),nv=$("#nav"),tog=o=>{nv.classList.toggle("open",o);bg.classList.toggle("x",o);bg.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("lock",o)};
+bg.onclick=()=>tog(!nv.classList.contains("open"));nv.onclick=e=>{if(e.target.closest("a"))tog(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape")tog(false)});addEventListener("resize",()=>{if(innerWidth>860)tog(false)});
+// efekty: odkrytie, počítadlá, náklon + svetlo kariet, ukazovateľ skrolu
+const cu=el=>{const n=+el.dataset.n;let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+if("IntersectionObserver"in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll("[data-n]").forEach(cu);if(x.target.dataset.n)cu(x.target);io.unobserve(x.target)}}),{threshold:.1});
+ document.querySelectorAll(".rv,.stats>div").forEach(e=>io.observe(e))}
+else document.querySelectorAll("[data-n]").forEach(e=>e.textContent=e.dataset.n);
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const t=e.target.closest&&e.target.closest(".spot");if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty("--mx",e.clientX-r.left+"px");t.style.setProperty("--my",e.clientY-r.top+"px");
+ if(t.classList.contains("tilt")){t.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");t.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")}});
+document.querySelectorAll(".tilt").forEach(c=>c.addEventListener("pointerleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}));
+ls=0;addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=scrollY/(h.scrollHeight-h.clientHeight||1)*100+"%";sv+=Math.abs(scrollY-ls);ls=scrollY},{passive:true});
+}
+// 3D: drôtené kolo, reaguje na myš a skrolovanie
+function start3d(){if(!window.THREE)return;
+ const c=$("#gl"),R=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,50),G=new THREE.Group();
+ C.position.z=9;R.setPixelRatio(Math.min(devicePixelRatio,2));S.add(G);
+ const mat=(col,o)=>new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:o});
+ G.add(new THREE.Mesh(new THREE.TorusGeometry(2.6,.1,10,80),mat(0x2ee66b,.9)));
+ G.add(new THREE.Mesh(new THREE.TorusGeometry(2.6,.34,8,64),mat(0xb4f03c,.16)));
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.6,18),mat(0xb4f03c,.8));hub.rotation.x=Math.PI/2;G.add(hub);
+ const pts=[];for(let i=0;i<36;i++){const a=i*Math.PI/18,b=a+(i%2?.5:-.5),z=i%2?.22:-.22;pts.push(Math.cos(a)*.38,Math.sin(a)*.38,z,Math.cos(b)*2.6,Math.sin(b)*2.6,0)}
+ const gs=new THREE.BufferGeometry();gs.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));G.add(new THREE.LineSegments(gs,new THREE.LineBasicMaterial({color:0x2ee66b,transparent:true,opacity:.55})));
+ let mx=0,my=0,sp=.004;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const size=()=>{const w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const m=matchMedia("(max-width:760px),(max-height:500px) and (pointer:coarse)").matches;G.scale.setScalar(m?.9:1);G.position.set(m?0:3.4,m?0:.2,0)};// mobil: koleso má vlastný riadok pod textom (CSS), preto je v strede plátna
+ size();addEventListener("resize",size);
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let heroVis=true;if("IntersectionObserver"in window)new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe($("#hero"));
+ (function tick(){requestAnimationFrame(tick);if(!heroVis||document.hidden||!$("#domov").classList.contains("on"))return;// pauza, keď koleso nie je vidieť (šetrí batériu)
+  sp+=((.004+Math.min(sv*.0009,.25))-sp)*.08;sv*=.9;if(!reduce)G.rotation.z-=sp;
+  G.rotation.y+=((.7+mx*.9)-G.rotation.y)*.05;G.rotation.x+=((my*.5)-G.rotation.x)*.05;R.render(S,C)})()}
+</script>
+</body>
+</html>

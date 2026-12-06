@@ -1,0 +1,36 @@
+{
+  "people": [
+    {
+      "group": "Tréneri",
+      "name": "Jaroslava Sobotová Kománková",
+      "role": "Trénerka cyklistiky II. kvalifikačného stupňa",
+      "photo": "/pictures/clenovia/jaroslavasobotova.JPG",
+      "bio": "Bývalá úspešná reprezentantka Slovenska, ktorá spája skúsenosti z vrcholového športu s citlivým prístupom k tréningu mládeže. V krúžkoch v spolupráci s Centrom voľného času v Trnave sa zameriava na komplexný rozvoj dieťaťa, všestranný pohybový základ a systematické zvyšovanie kondície. Vedie mladých k disciplíne, vzájomnému rešpektu a tímovej spolupráci.",
+      "quote": "Cyklistika je náročný, ale krásny šport, ktorý vyžaduje pevné základy. Mojím cieľom v klube je rozvíjať u detí všeobecnú pohybovú kultúru a pripraviť ich po fyzickej aj charakterovej stránke tak, aby dokázali v budúcnosti rásť nielen na bicykli, ale v športe celkovo."
+    },
+    {
+      "group": "Tréneri",
+      "name": "Radovan Belica",
+      "role": "Tréner prípravky a najmladších členov · Tréner cyklistiky I. kvalifikačného stupňa",
+      "photo": "/pictures/clenovia/radovanbelica.jpg",
+      "bio": "Špecializuje sa na prácu s najmenšími nádejami a je prvým mentorom detí, ktoré do klubu prichádzajú objavovať cyklistiku. Hravou formou rozvíja stabilitu, koordináciu a základnú obratnosť.",
+      "quote": "Práca s najmenšími cyklistami je o trpezlivosti a budovaní dôvery. Mojím cieľom je, aby deti neodchádzali z tréningu len unavené, ale hlavne nadšené. Chcem im ukázať, že šport je dobrodružstvo, ktoré ich naučí vytrvalosti a prinesie im nových priateľov v tíme."
+    },
+    {
+      "group": "Mechanik",
+      "name": "Filip Žilka",
+      "role": "Mechanik klubu a aktívny pretekár",
+      "photo": "/pictures/clenovia/filipzilka.jpg",
+      "bio": "Dôležité prepojenie medzi svetom techniky a špičkového výkonu. Ako aktívny pretekár rozumie potrebám jazdca a v klube je garantom, že každý bicykel je pripravený na 100 % a spĺňa najprísnejšie bezpečnostné kritériá. Stará sa o kompletnú údržbu klubovej výbavy s podporou profesionálneho zázemia Cyklocentra PLUS.",
+      "quote": "V cyklistike rozhodujú detaily a spoľahlivý bicykel je základom sebadôvery každého pretekára na štarte. Ako mechanik a zároveň jazdec viem, že technika musí byť v dokonalej harmónii s cyklistom. Moja práca v spolupráci s Cyklocentrom je zárukou, že naši pretekári sa môžu plne sústrediť na svoj výkon."
+    },
+    {
+      "group": "Marketing a PR",
+      "name": "Katarína Ďurková",
+      "role": "Marketing a PR",
+      "photo": "",
+      "bio": "K cyklistike sa dostala až cez sprevádzanie svojich detí na preteky a počas tréningov. Okrem šoférky organizačne zabezpečuje preteky, ktoré náš klub poriada, pripravuje ich propagáciu a komunikáciu. Je amatérskym cyklistom, ročne najazdí približne toľko, ako mladší žiaci.",
+      "quote": ""
+    }
+  ]
+}

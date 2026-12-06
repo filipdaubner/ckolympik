@@ -1,0 +1,33 @@
+{
+  "social": {
+    "facebook": "https://www.facebook.com/ckolympik",
+    "instagram": "https://www.instagram.com/ckolympik/"
+  },
+  "hero_image": "/pictures/spolocna.jpg",
+  "logo": "/pictures/olympik_logo.png",
+  "founded": 1993,
+  "about": "CK Olympik Trnava je športovým klubom, ktorý na našom trhu funguje nepretržite od roku 1993. Jeho činnosť je zameraná na cestnú, dráhovú cyklistiku a cyklokros. Okrem prípravy mládeže je klub organizátorom 2 kôl pretekov Slovenského pohára na ceste a na jesen dvoch kôl Slovenského pohára v cyklokrose.",
+  "stats": [
+    {
+      "value": 2,
+      "label": "kolá SP na ceste"
+    },
+    {
+      "value": 2,
+      "label": "kolá SP v cyklokrose"
+    }
+  ],
+  "address": "Hospodárska 70, 91701 Trnava, Slovensko",
+  "contacts": [
+    {
+      "name": "Jaroslava Sobotová",
+      "phone": "0915 297 641",
+      "email": "jarka.sobotova@gmail.com"
+    }
+  ],
+  "billing": {
+    "ico": "31 870 601",
+    "dic": "2021177312",
+    "account": "6620086009/1111"
+  }
+}

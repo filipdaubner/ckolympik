@@ -1,0 +1,171 @@
+# Admin panel (Decap CMS). Otvára sa na  https://ckolympik.netlify.app/admin/  (neskôr https://ckolympik.sk/admin/)
+# Zmeny sa uložia do GitHub repozitára a hosting (Netlify) web sám prenasadí do ~1 minúty.
+
+backend:
+  name: github
+  repo: filipdaubner/ckolympik
+  branch: main
+
+locale: sk
+site_url: https://ckolympik.netlify.app
+display_url: https://ckolympik.netlify.app
+logo_url: /pictures/olympik_logo.png
+
+media_folder: pictures
+public_folder: /pictures
+
+collections:
+  - name: web
+    label: Obsah webu
+    files:
+
+      - name: settings
+        label: Základné informácie
+        file: content/settings.json
+        fields:
+          - label: Sociálne siete
+            name: social
+            widget: object
+            fields:
+              - { label: Facebook (celý odkaz), name: facebook, widget: string, required: false }
+              - { label: Instagram (celý odkaz), name: instagram, widget: string, required: false }
+          - { label: Hlavná fotka na úvodnej stránke, name: hero_image, widget: image, choose_url: false }
+          - { label: Logo, name: logo, widget: image, choose_url: false }
+          - { label: Rok vzniku klubu, name: founded, widget: number, value_type: int, min: 1900 }
+          - { label: Text O nás, name: about, widget: text }
+          - label: Čísla na úvodnej stránke (k „rokom v cyklistike“ sa pridajú tieto)
+            name: stats
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Číslo, name: value, widget: number, value_type: int }
+              - { label: Popis, name: label, widget: string }
+          - { label: Adresa, name: address, widget: string }
+          - label: Kontaktné osoby
+            name: contacts
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Meno, name: name, widget: string }
+              - { label: Telefón, name: phone, widget: string, required: false }
+              - { label: E-mail, name: email, widget: string, required: false }
+          - label: Fakturačné údaje
+            name: billing
+            widget: object
+            fields:
+              - { label: IČO, name: ico, widget: string, required: false }
+              - { label: DIČ, name: dic, widget: string, required: false }
+              - { label: Číslo účtu, name: account, widget: string, required: false }
+
+      - name: posters
+        label: Plagáty (úvodná stránka)
+        file: content/posters.json
+        fields:
+          - label: Plagáty
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Obrázok plagátu, name: image, widget: image, choose_url: false }
+              - { label: Názov, name: title, widget: string }
+              - { label: Odkaz po kliknutí (nepovinné; bez odkazu sa plagát zväčší), name: link, widget: string, required: false }
+
+      - name: calendar
+        label: Kalendár pretekov
+        file: content/calendar.json
+        fields:
+          - label: Preteky
+            name: items
+            widget: list
+            summary: "{{fields.date}} · {{fields.place}}"
+            fields:
+              - { label: Dátum (začiatok), name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: Dátum konca (len ak je viacdňové), name: date_to, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Druh (napr. SP cesta, MTB, UCI dráha), name: type, widget: string }
+              - { label: Miesto, name: place, widget: string }
+              - { label: Kategórie, name: category, widget: string, default: "Všetky kategórie" }
+              - { label: Disciplína (pre graf na stránke Členovia), name: discipline, widget: select, options: [Cesta, Dráha, MTB, Cyklokros, Ostatné], default: Cesta }
+
+      - name: team
+        label: Realizačný tím
+        file: content/team.json
+        fields:
+          - label: Ľudia
+            name: people
+            widget: list
+            summary: "{{fields.name}} ({{fields.group}})"
+            fields:
+              - { label: Skupina, name: group, widget: select, options: ["Tréneri", "Mechanik", "Marketing a PR"] }
+              - { label: Meno, name: name, widget: string }
+              - { label: Funkcia, name: role, widget: string }
+              - { label: Fotka, name: photo, widget: image, required: false, choose_url: false }
+              - { label: Popis, name: bio, widget: text }
+              - { label: Citát (nepovinné), name: quote, widget: text, required: false }
+
+      - name: members
+        label: Členovia
+        file: content/members.json
+        fields:
+          - label: Kategórie
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Názov kategórie, name: name, widget: string }
+              - label: Členovia
+                name: members
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Meno, name: name, widget: string }
+                  - { label: Fotka, name: photo, widget: image, required: false, choose_url: false }
+                  - { label: Pretekárka (žena), name: female, widget: boolean, default: false }
+                  - { label: Klub (len pri odchovancoch), name: club, widget: string, required: false }
+
+      - name: partners
+        label: Partneri
+        file: content/partners.json
+        fields:
+          - label: Partneri
+            name: items
+            widget: list
+            summary: "{{fields.name}} – {{fields.level}}"
+            fields:
+              - { label: Názov, name: name, widget: string }
+              - { label: Úroveň, name: level, widget: select, options: ["Generálny reklamný partner", "Hlavný reklamný partner", "Partner"] }
+              - { label: Logo, name: logo, widget: image, choose_url: false }
+              - { label: Odkaz na web, name: url, widget: string, required: false }
+              - { label: Popis, name: text, widget: text, required: false }
+
+      - name: docs
+        label: Na stiahnutie
+        file: content/docs.json
+        fields:
+          - label: Skupiny dokumentov
+            name: groups
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Názov skupiny, name: title, widget: string }
+              - label: Súbory
+                name: files
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Názov, name: title, widget: string }
+                  - { label: Súbor (nahraj alebo vlož odkaz), name: file, widget: file, media_folder: /dokumenty, public_folder: /dokumenty }
+
+      - name: seasons
+        label: Sezóny a úspechy (grafy)
+        file: content/seasons.json
+        fields:
+          - label: Sezóny
+            name: items
+            widget: list
+            summary: "{{fields.season}}"
+            fields:
+              - { label: Sezóna (napr. 2025), name: season, widget: string }
+              - { label: Počet pretekov, name: races, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: Zlaté medaily, name: gold, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: Strieborné medaily, name: silver, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: Bronzové medaily, name: bronze, widget: number, value_type: int, min: 0, default: 0 }

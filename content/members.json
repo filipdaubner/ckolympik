@@ -1,0 +1,337 @@
+{
+  "categories": [
+    {
+      "name": "U23",
+      "members": []
+    },
+    {
+      "name": "Juniori/ky",
+      "members": [
+        {
+          "name": "Matúš Nagy",
+          "photo": "/pictures/clenovia/matusnagy.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Mária Mečírová",
+          "photo": "/pictures/clenovia/mariamecirova.jpg",
+          "female": true,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Kadeti/tky",
+      "members": [
+        {
+          "name": "Oliver Samuel",
+          "photo": "/pictures/clenovia/oliversamuel.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Juraj Boledovič",
+          "photo": "/pictures/clenovia/jurajboledovic.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Nela Jezbergerová",
+          "photo": "/pictures/clenovia/nelajezbergerova.JPG",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Katarína Mečírová",
+          "photo": "/pictures/clenovia/katarinamecirova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Miroslava Tóblová",
+          "photo": "/pictures/clenovia/miroslavatoblova.jpg",
+          "female": true,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Starší žiaci/čky",
+      "members": [
+        {
+          "name": "Jakub Jezberger",
+          "photo": "/pictures/clenovia/jakubjezberger.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Lukáš Možucha",
+          "photo": "/pictures/clenovia/lukasmozucha.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Leila Alaine",
+          "photo": "/pictures/clenovia/leilaalaine.jpg",
+          "female": true,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Mladší žiaci/čky",
+      "members": [
+        {
+          "name": "Tomáš Tóbl",
+          "photo": "/pictures/clenovia/tomastobl.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Michal Zdravecký",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Luisa Belicová",
+          "photo": "/pictures/clenovia/luisabelicova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Šimon Homola",
+          "photo": "/pictures/clenovia/simonhomola.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Peter Kováč",
+          "photo": "/pictures/clenovia/peterkovac.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Markus Hrubala",
+          "photo": "/pictures/clenovia/markushrubala.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Radovan Benkovský",
+          "photo": "",
+          "female": false,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Mini",
+      "members": [
+        {
+          "name": "Ondrej Švec",
+          "photo": "/pictures/clenovia/ondrejsvec.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Jakub Hečko",
+          "photo": "/pictures/clenovia/jakubhecko.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Daniel Novák",
+          "photo": "/pictures/clenovia/danielnovak.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Hana Švecová",
+          "photo": "/pictures/clenovia/hanasvecova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Karolína Kováčová",
+          "photo": "/pictures/clenovia/karolinakovacova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Michaela Záhorcová",
+          "photo": "/pictures/clenovia/michaelazahorcova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Eliška Kollárová",
+          "photo": "/pictures/clenovia/eliskakollarova.jpg",
+          "female": true,
+          "club": ""
+        },
+        {
+          "name": "Radoslav Šilhavík",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Viktor Tarko",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Lukáš Hinton",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Milan Krištofiak",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Sebastián Balón",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Filip Dohnál",
+          "photo": "",
+          "female": false,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Mili",
+      "members": [
+        {
+          "name": "Filip Ondruška",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Jonáš Ovšonka",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Jakub Ďurko",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Jakub Juhász",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Michal Pagáč",
+          "photo": "",
+          "female": false,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Mikro",
+      "members": []
+    },
+    {
+      "name": "Muži Elite",
+      "members": [
+        {
+          "name": "Filip Žilka",
+          "photo": "/pictures/clenovia/filipzilka.jpg",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Viktor Pačes",
+          "photo": "/pictures/clenovia/viktorpaces.jpg",
+          "female": false,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Ženy",
+      "members": []
+    },
+    {
+      "name": "Masters",
+      "members": [
+        {
+          "name": "František Kujovič",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Peter Pobjecký",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Tomáš Tóbl",
+          "photo": "",
+          "female": false,
+          "club": ""
+        },
+        {
+          "name": "Zuzana Chris Balgavá",
+          "photo": "",
+          "female": true,
+          "club": ""
+        }
+      ]
+    },
+    {
+      "name": "Aktívni odchovanci klubu",
+      "members": [
+        {
+          "name": "Ondrej Sobota",
+          "photo": "/pictures/clenovia/ondrejsobota.JPG",
+          "female": false,
+          "club": "ŠŠ Trenčín"
+        },
+        {
+          "name": "Michaela Sobotová",
+          "photo": "",
+          "female": false,
+          "club": "ŠŠ Žilina"
+        },
+        {
+          "name": "Tomáš Ševečka",
+          "photo": "",
+          "female": false,
+          "club": "Dukla BB"
+        },
+        {
+          "name": "Tomáš Drobný",
+          "photo": "/pictures/clenovia/tomasdrobny.jpg",
+          "female": false,
+          "club": "ŠŠ Trenčín"
+        },
+        {
+          "name": "Martin Chren",
+          "photo": "",
+          "female": false,
+          "club": "ŠŠ Trenčín"
+        }
+      ]
+    }
+  ]
+}

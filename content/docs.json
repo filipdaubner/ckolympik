@@ -1,0 +1,84 @@
+{
+  "groups": [
+    {
+      "title": "Tréningová príprava",
+      "files": [
+        {
+          "title": "Štruktúra prípravy r. 2026",
+          "file": "/dokumenty/struktura_pripravy_r.2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Fotky",
+      "files": [
+        {
+          "title": "Sústredenie Skalka 2.–7.1.2025",
+          "file": "/pictures/Sutredenie_Skalka_2.-7.1.2025.zip"
+        },
+        {
+          "title": "Sústredenie Umag, Chorvátsko 22.1.–1.3.2025",
+          "file": "/pictures/Sustredenie_Umag_Chorvatsko_22.2-1.3.2025.zip"
+        },
+        {
+          "title": "Sústredenie Topoľčianky 15.–22.3.2025",
+          "file": "/pictures/Sustredenie_Topolcianky_15.-22.3.2025.zip"
+        },
+        {
+          "title": "Sústredenie Topoľčianky 30.9.–5.10.2025",
+          "file": "/pictures/Sustredenie_Topolcianky_30.9-5.10.2025.zip"
+        },
+        {
+          "title": "MSR CX Trnava 2025",
+          "file": "/pictures/MSR_CX_Trnava_2025.zip"
+        }
+      ]
+    },
+    {
+      "title": "Ponuka na reklamu",
+      "files": [
+        {
+          "title": "Ponuka reklamnej spolupráce CX",
+          "file": "/dokumenty/PONUKA_REKLAMNEJ_SPOLUPRACE_CX.pdf"
+        },
+        {
+          "title": "Ponuka na reklamu – komplexná na r. 2026",
+          "file": "/dokumenty/komplexnanar.2026.pdf"
+        },
+        {
+          "title": "Ponuka reklamnej spolupráce SP cesta 1. a 2. kolo r. 2026",
+          "file": "/dokumenty/PonukareklamnejspolupraceSPcesta1.a2.kolor.2026.pdf"
+        },
+        {
+          "title": "Ponuka reklamnej spolupráce SP etap. r. 2026",
+          "file": "/dokumenty/PonukareklamnejspolupraceSPetap.r.2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Výsledky pretekov 2020",
+      "files": [
+        {
+          "title": "Kontrolná č.j. 25.4.2020",
+          "file": "/dokumenty/kontrolna_c.j._25.4.2020.doc"
+        },
+        {
+          "title": "Kontrolná č.vrch. 2.5.2020",
+          "file": "/dokumenty/kontrolna_c.vrch._2.5.2020.doc"
+        },
+        {
+          "title": "Kontrolné krit. 9.5.2020",
+          "file": "/dokumenty/kontrolne_krit._9.5.2020.doc"
+        },
+        {
+          "title": "Kontrolné preteky cesta 16.5.2020",
+          "file": "/dokumenty/kontrolne_preteky_cesta_16.5.2020.doc"
+        },
+        {
+          "title": "Kontrolné preteky cesta 30.5.2020",
+          "file": "/dokumenty/kontrolne_preteky_cesta_30.5.2020.doc"
+        }
+      ]
+    }
+  ]
+}

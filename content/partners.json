@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "name": "Cargo Group",
+      "level": "Generálny reklamný partner",
+      "logo": "/pictures/cargo_b.jpg",
+      "url": "http://www.cargogroup.sk/",
+      "text": "Zabezpečujeme medzinárodnú a vnútroštátnu prepravu, skladovanie - komplexná logistika, zberná služba, expresná preprava kusových zásielok, špeciálne prepravy"
+    },
+    {
+      "name": "Betonracio",
+      "level": "Hlavný reklamný partner",
+      "logo": "/pictures/beton_b.jpg",
+      "url": "http://betonracio.sk/",
+      "text": "Mnohoročné skúsenosti v oblasti prísad a prímesí do betónu a mált zúročujeme pri návrhoch šitých na mieru potrieb našich zákazníkov. Široký rozsah produktov uspokojí aj tie najnáročnejšie požiadavky na úspešné zrealizovanie vašich projektov."
+    },
+    {
+      "name": "L.A.D. plus",
+      "level": "Hlavný reklamný partner",
+      "logo": "/pictures/lad_b.jpg",
+      "url": "https://ladplus.sk/",
+      "text": "V L.A.D. plus, s.r.o. sa špecializujeme na výrobu, predaj a montáž väzníkových krovov, predaj moreného či nemoreného reziva. Ponúkame aj kompletný sortiment na realizáciu a rekonštrukciu šikmých a plochých striech. Všetko je vyrobené z kvalitných materiálov od tých najlepších výrobcov."
+    },
+    {
+      "name": "Cyklocentrum PLUS",
+      "level": "Partner",
+      "logo": "/pictures/cyklocentrum_b.jpg",
+      "url": "https://www.cyklocentrumplus.sk/",
+      "text": "Predaj a servis bicyklov. Predajňa bicyklov, príslušenstva a náhradných dielov na bicykle, oblečenia na bicykel, funkčného prádla a servis bicyklov."
+    },
+    {
+      "name": "Trnavsko",
+      "level": "Partner",
+      "logo": "/pictures/trnavsko_b.jpg",
+      "url": "https://www.regionpress.sk/redakcia/trnavsko",
+      "text": "Najčítanejšie regionálne noviny. Distribuované každý týždeň do 46 550 domácností. Inzercia, tlač a distribúcia ..."
+    },
+    {
+      "name": "Trnava Live",
+      "level": "Partner",
+      "logo": "/pictures/trnavalive_b.jpg",
+      "url": "https://www.trnava-live.sk/",
+      "text": "To najpodstatnejšie zo života v Trnave a okolí. Čítate čo žijete."
+    },
+    {
+      "name": "ADIZ",
+      "level": "Partner",
+      "logo": "/pictures/adiz.jpg",
+      "url": "https://www.adiz.eu",
+      "text": "Architektúra na mieru. V tom čo robíme, sme dobrí. Toto majstrovstvo sa nám nepodarilo dosiahnuť zo dňa na deň: viac než 400 projektov na mieru, 12 rokov na trhu. Našimi klientmi sú ľudia, ktorým záleží na ich projekte ako z hľadiska architektúry tak aj technického riešenia."
+    },
+    {
+      "name": "Šimúnek",
+      "level": "Partner",
+      "logo": "/pictures/simunek_b.png",
+      "url": "http://www.simunek.sk/",
+      "text": "Servis manipulačnej techniky, prenájom manipulačnej techniky, predaj náhradných dielov, školenie obsluhy motorových vozíkov, manipulačnej techniky a stavebných strojov, poskytovanie priestorov pre skladovanie, personálne služby"
+    },
+    {
+      "name": "BC Logistics",
+      "level": "Partner",
+      "logo": "/pictures/bcl.png",
+      "url": "http://www.bclogistics.cz/",
+      "text": "Skladovanie, doprava a expedícia, logistika, colná deklarácia ..."
+    },
+    {
+      "name": "BR-Trans",
+      "level": "Partner",
+      "logo": "/pictures/br.png",
+      "url": "",
+      "text": "Doprava ..."
+    },
+    {
+      "name": "RH Construct",
+      "level": "Partner",
+      "logo": "/pictures/rhconstruct.png",
+      "url": "http://www.rhconstruct.sk/",
+      "text": "Hlavným zameraním spoločnosti RH CONSTRUCT s.r.o. je realizácia stavieb a striech NA KĽÚČ, pričom naše služby zahŕňajú všetky tesárske, pokrývačské, klampiarske a ostatné práce s tým spojené. Cieľom firmy je neustály rozvoj vo všetkých oblastiach: spokojnosť zákazníkov, inovácie, ekológia, konkurencieschopnosť a kvalita služieb. Pôsobíme najmä na západnom Slovensku."
+    },
+    {
+      "name": "Prointegra",
+      "level": "Partner",
+      "logo": "/pictures/prointegra.png",
+      "url": "http://www.prointegra.sk/",
+      "text": "Viac ako 20-ročné skúsenosti vo vývoji a konzultáciách v oblasti podnikového softvéru, ERP systémov a systémových integrácií. Softvér na mieru, ERP a podnikové aplikácie, systémové integrácie a automatizácia procesov, softvérový consulting a technická analýza, údržba a modernizácia existujúcich systémov. Od databázy a backend procesov, cez webové služby a API, až po webové, desktopové a mobilné aplikácie."
+    }
+  ]
+}

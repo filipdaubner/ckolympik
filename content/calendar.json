@@ -1,0 +1,308 @@
+{
+  "items": [
+    {
+      "date": "2026-03-28",
+      "date_to": "",
+      "type": "cesta",
+      "place": "Hlohovec CZ",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-04",
+      "date_to": "",
+      "type": "cesta",
+      "place": "Soběslav",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-04",
+      "date_to": "",
+      "type": "MTB",
+      "place": "Šamorín",
+      "category": "Mládež po SŽ",
+      "discipline": "MTB"
+    },
+    {
+      "date": "2026-04-05",
+      "date_to": "",
+      "type": "cesta",
+      "place": "Tábor",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-11",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "Trnava",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-12",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "J. Bohunice",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-19",
+      "date_to": "",
+      "type": "SP MTB",
+      "place": "Drozdovo",
+      "category": "Mini, žiaci",
+      "discipline": "MTB"
+    },
+    {
+      "date": "2026-04-25",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "Dubodiel",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-26",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "Dubnica",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-26",
+      "date_to": "",
+      "type": "ČP cesta",
+      "place": "Malín CZ",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-04-26",
+      "date_to": "",
+      "type": "MTB",
+      "place": "Žilina",
+      "category": "Mládež po SŽ",
+      "discipline": "MTB"
+    },
+    {
+      "date": "2026-05-01",
+      "date_to": "2026-05-03",
+      "type": "SP dráha",
+      "place": "Prešov",
+      "category": "Všetky kategórie",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-05-08",
+      "date_to": "2026-05-09",
+      "type": "UCI dráha",
+      "place": "Praha CZ",
+      "category": "Všetky kategórie UCI",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-05-08",
+      "date_to": "2026-05-10",
+      "type": "ČP cesta",
+      "place": "Jevíčko MZM CZ",
+      "category": "Kadeti",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-05-12",
+      "date_to": "2026-05-14",
+      "type": "UCI dráha",
+      "place": "Brno CZ",
+      "category": "Všetky kategórie UCI",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-05-16",
+      "date_to": "2026-05-17",
+      "type": "ČP cesta",
+      "place": "Kyjov CZ",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-05-22",
+      "date_to": "2026-05-24",
+      "type": "ČP cesta",
+      "place": "Lanškroun CZ",
+      "category": "SŽ + Kky",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-05-24",
+      "date_to": "2026-05-25",
+      "type": "ČP dráha",
+      "place": "Praha CZ",
+      "category": "Všetky kategórie",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-05-29",
+      "date_to": "2026-05-31",
+      "type": "SP cesta",
+      "place": "Trnava",
+      "category": "J + M",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-06-06",
+      "date_to": "2026-06-07",
+      "type": "M SR dráha",
+      "place": "Prešov",
+      "category": "J + Jky",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-06-13",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "Tajná",
+      "category": "Mládež + U23 M SR",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-06-14",
+      "date_to": "",
+      "type": "SP cesta",
+      "place": "Vráble",
+      "category": "Mládež",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-06-19",
+      "date_to": "2026-06-21",
+      "type": "UCI Ncup",
+      "place": "Podhájská",
+      "category": "Juniori",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-06-25",
+      "date_to": "2026-06-28",
+      "type": "M SR/ČR",
+      "place": "Jeseník CZ",
+      "category": "M, Ž, J, Jky",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-07-04",
+      "date_to": "2026-07-05",
+      "type": "M SR cesta",
+      "place": "Žiar nad Hronom",
+      "category": "Mládež po K / SP J+Jky",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-07-14",
+      "date_to": "2026-07-15",
+      "type": "SP dráha",
+      "place": "Prostějov / Brno CZ",
+      "category": "Všetky kategórie",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-07-17",
+      "date_to": "2026-07-19",
+      "type": "M SR MTB",
+      "place": "Selce",
+      "category": "Všetky kategórie",
+      "discipline": "MTB"
+    },
+    {
+      "date": "2026-07-25",
+      "date_to": "2026-07-26",
+      "type": "SP cesta",
+      "place": "Tuhár",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-07-31",
+      "date_to": "2026-08-02",
+      "type": "ČP cesta",
+      "place": "Lanškroun",
+      "category": "J + K2r.",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-08-07",
+      "date_to": "2026-08-09",
+      "type": "UCI dráha",
+      "place": "Prešov",
+      "category": "M SR Elite + K, UCI kat. SP + SP ml.",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-08-15",
+      "date_to": "",
+      "type": "KL",
+      "place": "Smolenice",
+      "category": "Všetky kategórie",
+      "discipline": "Ostatné"
+    },
+    {
+      "date": "2026-08-16",
+      "date_to": "",
+      "type": "KL",
+      "place": "Rajecké Teplice",
+      "category": "Všetky kategórie",
+      "discipline": "Ostatné"
+    },
+    {
+      "date": "2026-08-22",
+      "date_to": "2026-08-23",
+      "type": "SP cesta",
+      "place": "Kláštor p. Znievom",
+      "category": "Mládež po K + Ž/Jky",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-08-28",
+      "date_to": "2026-08-30",
+      "type": "M SR dráha",
+      "place": "Prešov",
+      "category": "M SR Žiaci + Kky, UCI kat. SP",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-09-05",
+      "date_to": "2026-09-06",
+      "type": "SP cesta",
+      "place": "Šarišské Bohdanovce",
+      "category": "Všetky kategórie",
+      "discipline": "Cesta"
+    },
+    {
+      "date": "2026-09-13",
+      "date_to": "",
+      "type": "SP MTB",
+      "place": "Poráč",
+      "category": "Mládež po SŽ",
+      "discipline": "MTB"
+    },
+    {
+      "date": "2026-09-17",
+      "date_to": "2026-09-18",
+      "type": "UCI + ČP",
+      "place": "Brno",
+      "category": "Všetky kategórie",
+      "discipline": "Dráha"
+    },
+    {
+      "date": "2026-09-20",
+      "date_to": "",
+      "type": "MTB",
+      "place": "Demänová",
+      "category": "Mládež po SŽ",
+      "discipline": "MTB"
+    }
+  ]
+}
