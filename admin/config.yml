@@ -33,13 +33,27 @@ collections:
           - { label: Logo, name: logo, widget: image, choose_url: false }
           - { label: Rok vzniku klubu, name: founded, widget: number, value_type: int, min: 1900 }
           - { label: Text O nás, name: about, widget: text }
-          - label: Čísla na úvodnej stránke (k „rokom v cyklistike“ sa pridajú tieto)
-            name: stats
+          - label: Logá v hornej časti úvodnej stránky (mesto, generálny partner)
+            name: hero_logos
             widget: list
-            summary: "{{fields.value}} {{fields.label}}"
+            summary: "{{fields.name}}"
             fields:
-              - { label: Číslo, name: value, widget: number, value_type: int }
-              - { label: Popis, name: label, widget: string }
+              - { label: Názov, name: name, widget: string }
+              - { label: Logo, name: image, widget: image, choose_url: false }
+              - { label: Odkaz (nepovinné), name: url, widget: string, required: false }
+              - { label: Podložiť bielym pozadím (pre tmavé logá), name: white_bg, widget: boolean, default: false }
+          - label: Zvýraznené pole na úvodnej stránke (napr. Daruj 2 %)
+            name: highlight
+            widget: object
+            fields:
+              - { label: Zobraziť, name: enabled, widget: boolean, default: true }
+              - { label: Nadpis (napr. Daruj 2 %), name: title, widget: string }
+              - { label: Doplnok (malý text pod nadpisom), name: text, widget: string, required: false }
+              - { label: "Odkaz (#dokumenty = na stiahnutie, alebo celý odkaz na plagát/web)", name: link, widget: string }
+          - label: Disciplíny klubu (ich počet sa ukáže na stránke Členovia)
+            name: disciplines
+            widget: list
+            field: { label: Disciplína, name: d, widget: string }
           - { label: Adresa, name: address, widget: string }
           - label: Kontaktné osoby
             name: contacts
@@ -61,14 +75,17 @@ collections:
         label: Plagáty (úvodná stránka)
         file: content/posters.json
         fields:
-          - label: Plagáty
+          - { label: Text nad plagátmi, name: title, widget: string, required: false }
+          - label: Plagáty (zobrazia sa v posúvacom páse; plagáty musia byť zverejnené niekoľko mesiacov)
             name: items
             widget: list
+            max: 15
             summary: "{{fields.title}}"
             fields:
               - { label: Obrázok plagátu, name: image, widget: image, choose_url: false }
               - { label: Názov, name: title, widget: string }
-              - { label: Odkaz po kliknutí (nepovinné; bez odkazu sa plagát zväčší), name: link, widget: string, required: false }
+              - { label: Rok (zobrazí sa pod plagátom), name: year, widget: string, required: false }
+              - { label: Odkaz na viac informácií (nepovinné; plagát sa na klik vždy zväčší), name: link, widget: string, required: false }
 
       - name: calendar
         label: Kalendár pretekov
@@ -169,3 +186,50 @@ collections:
               - { label: Zlaté medaily, name: gold, widget: number, value_type: int, min: 0, default: 0 }
               - { label: Strieborné medaily, name: silver, widget: number, value_type: int, min: 0, default: 0 }
               - { label: Bronzové medaily, name: bronze, widget: number, value_type: int, min: 0, default: 0 }
+
+      - name: join
+        label: Stránky Staň sa členom / partnerom
+        file: content/join.json
+        fields:
+          - label: Staň sa členom
+            name: member
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Úvodná veta, name: lead, widget: string }
+              - { label: Odrážky (nepovinné), name: points, widget: list, required: false, field: { label: Odrážka, name: p, widget: string } }
+              - { label: Text, name: text, widget: text }
+              - { label: Obrázok (nábor), name: image, widget: image, choose_url: false, required: false }
+          - label: Staň sa partnerom
+            name: partner
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Úvodná veta, name: lead, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Balíčky spolupráce (môžeš pridávať, meniť ceny aj body)
+                name: tiers
+                widget: list
+                summary: "{{fields.name}} – {{fields.price}}"
+                fields:
+                  - { label: Názov balíčka, name: name, widget: string }
+                  - { label: Cena (napr. 250 € za sezónu), name: price, widget: string }
+                  - { label: Čo balíček obsahuje (jeden bod na riadok), name: points, widget: list, field: { label: Bod, name: p, widget: string } }
+              - { label: Poznámka pod balíčkami, name: note, widget: string, required: false }
+              - { label: Nadpis nad kontaktom, name: cta, widget: string }
+              - { label: Text tlačidla na dokumenty, name: button, widget: string, required: false }
+              - { label: Odkaz tlačidla, name: link, widget: string, required: false }
+              - { label: Ponuka ako obrázok (nepovinné, otvorí sa zväčšený), name: offer_image, widget: image, choose_url: false, required: false }
+          - label: Daruj 2 % (stránka po kliknutí na „Daruj 2 %“)
+            name: tax
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Úvod, name: lead, widget: text }
+              - { label: Kroky (jeden bod = jeden krok), name: steps, widget: list, field: { label: Krok, name: s, widget: text } }
+              - { label: Poznámka, name: note, widget: string, required: false }
+              - { label: Názov prijímateľa, name: recipient, widget: string }
+              - { label: Text tlačidla na tlačivo, name: form_label, widget: string, required: false }
+              - { label: Odkaz na tlačivo (Finančná správa), name: form_url, widget: string, required: false }
+              - { label: Vlastné tlačivo na stiahnutie (PDF, nepovinné), name: file, widget: file, required: false, choose_url: false }
+              - { label: Text tlačidla na vlastné tlačivo, name: file_label, widget: string, required: false }

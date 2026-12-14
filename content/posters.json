@@ -1,14 +1,35 @@
 {
+  "title": "Finančná podpora z verejných grantov a dotačných programov",
   "items": [
+    {
+      "image": "/pictures/plagat_sp_cesta_2026_04.jpg",
+      "link": "",
+      "title": "Slovenský pohár v cestnej cyklistike 11.–12.4.2026",
+      "year": "2026"
+    },
+    {
+      "image": "/pictures/plagat_detske_mtb_2026_05.jpg",
+      "link": "",
+      "title": "Detské MTB Naše Jadro 2.5.2026",
+      "year": "2026"
+    },
+    {
+      "image": "/pictures/plagat_sp_cesta_2026_05.jpg",
+      "link": "",
+      "title": "Slovenský pohár v cestnej cyklistike 30.–31.5.2026",
+      "year": "2026"
+    },
     {
       "image": "/pictures/nabor.jpg",
       "link": "",
-      "title": "Nábor nových členov"
+      "title": "Nábor nových členov",
+      "year": "2025"
     },
     {
       "image": "/pictures/cyklokros.jpg",
       "link": "https://www.trnava.sk/aktualita/14738/na-prednadrazi-sa-uskutocnia-majstrovstva-slovenska-v-cyklokrose",
-      "title": "Cyklokros – Majstrovstvá Slovenska"
+      "title": "Cyklokros – Majstrovstvá Slovenska",
+      "year": "2025"
     }
   ]
 }

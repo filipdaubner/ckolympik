@@ -1,0 +1,71 @@
+{
+  "member": {
+    "title": "Staň sa členom",
+    "lead": "Chceš sa pridať k nášmu klubu?",
+    "points": [],
+    "text": "Kontaktuj nás a dohodneme prvé stretnutie.",
+    "image": ""
+  },
+  "partner": {
+    "title": "Staň sa partnerom",
+    "lead": "Podporte trnavskú cyklistiku",
+    "text": "CK Olympik Trnava funguje nepretržite od roku 1993 a organizuje preteky Slovenského pohára na ceste aj v cyklokrose. Ponuka spolupráce je nižšie, radi si s vami dohodneme aj individuálne podmienky.",
+    "tiers": [
+      {
+        "name": "Podporovateľ",
+        "price": "250 € za sezónu",
+        "points": [
+          "Logo na webe klubu",
+          "Odkaz na web partnera",
+          "Poďakovanie na sociálnych sieťach",
+          "Logo na spoločnej tabuli partnerov"
+        ]
+      },
+      {
+        "name": "Partner podujatia",
+        "price": "600 € za podujatie",
+        "points": [
+          "Logo na stránke podujatia",
+          "Logo na plagátoch a diplomoch",
+          "Logo na stupňoch víťazov",
+          "Logo na cenách pre víťazov",
+          "Banner v priestore cieľa",
+          "Poďakovanie od moderátora"
+        ]
+      },
+      {
+        "name": "Hlavný partner",
+        "price": "1 500 € za sezónu",
+        "points": [
+          "Logo na klubových dresoch",
+          "Logo na webe klubu",
+          "Logo na stupňoch víťazov",
+          "Logo na cenách a diplomoch",
+          "Banner na klubových pretekoch",
+          "Príspevky o partnerovi na sieťach",
+          "Priestor na stánok partnera"
+        ]
+      }
+    ],
+    "note": "Ceny sú orientačné.",
+    "cta": "Dohodnime si spoluprácu",
+    "button": "Ponuky reklamnej spolupráce (na stiahnutie)",
+    "link": "#dokumenty",
+    "offer_image": ""
+  },
+  "tax": {
+    "title": "Daruj 2 % z dane",
+    "lead": "Pomôž nášmu klubu bez toho, aby ťa to stálo čo i len cent navyše. Dve percentá zo zaplatenej dane môžeš poukázať nám.",
+    "steps": [
+      "Ak si zamestnanec, požiadaj zamestnávateľa o ročné zúčtovanie dane (žiadosť podávaš do 15. februára) a vyžiadaj si od neho potvrdenie o zaplatení dane.",
+      "Stiahni si tlačivo Vyhlásenie o poukázaní podielu zaplatenej dane z webu Finančnej správy a vyplň ho. Ako prijímateľa uveď údaje nižšie.",
+      "Vyhlásenie spolu s potvrdením odovzdaj na ktoromkoľvek daňovom úrade do 30. apríla. Ak podávaš daňové priznanie, vyplníš vyhlásenie priamo v ňom."
+    ],
+    "note": "Termíny a podmienky určuje Finančná správa SR a môžu sa meniť, preto si ich pred podaním skontroluj na financnasprava.sk.",
+    "recipient": "Cyklistický klub Olympik Trnava",
+    "form_label": "Tlačivo na financnasprava.sk",
+    "form_url": "https://www.financnasprava.sk",
+    "file": "",
+    "file_label": "Stiahnuť tlačivo"
+  }
+}
