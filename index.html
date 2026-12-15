@@ -174,7 +174,7 @@ nav a:first-child{border-top:0}
 .glass{position:relative;background:linear-gradient(135deg,#ffffff26,#ffffff0b 45%,#81bc3d1a);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);backdrop-filter:blur(16px) saturate(1.9) brightness(1.15);border:1px solid #ffffff26;border-radius:26px;box-shadow:inset 0 1px 0 #ffffff70,inset 0 0 26px #ffffff0d,0 24px 60px #000000a6}
 .glass:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ffffffb3,#ffffff0d 38%,#ffffff0d 62%,#b8e06880);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .hc{padding-top:7rem}
-.about{max-width:820px;margin:-3.2rem 0 3rem;padding:1.6rem 2rem;z-index:3;animation:fl 7s ease-in-out infinite}
+.about{max-width:820px;margin:2.6rem 0 3rem;padding:1.6rem 2rem;z-index:3;animation:fl 7s ease-in-out infinite}
 .about p:last-child{font-size:1.15rem;color:#e0efe6;margin:0}
 .fbw{padding:1rem 0 3rem}
 .fbw .frame{max-width:520px}
@@ -392,7 +392,22 @@ footer{padding:3rem 0 1.4rem;background:linear-gradient(180deg,transparent,#060e
 #cbf button{border:0;border-radius:99px;background:var(--lime);color:#04120a;font:800 .95rem "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:0 1.1rem;cursor:pointer}
 @media(max-width:860px){#cbt span{display:none}#cbt{padding:0 .9rem}}
 @media(prefers-reduced-motion:reduce){#cb.on,.cm{animation:none}}
-@media(min-width:861px){.soc{bottom:5.2rem}}
+
+/* ===== MOBIL (iPhone 13 mini 375px): jeden pokojný stĺpec, koleso v sklenenom paneli ===== */
+@media(max-width:860px){
+.hero{min-height:auto}
+.hc{padding-top:5.6rem;padding-bottom:.4rem}
+.hlogos{margin-bottom:1rem;gap:.7rem}.hlogos a,.hlogos span{height:54px;border-radius:12px}
+.hero .k{font-size:.78rem;letter-spacing:.2em;margin-bottom:.4rem}
+.hero h1{font-size:clamp(3.1rem,17vw,4.8rem);line-height:.92}
+.lead{font-size:1.02rem;margin:.9rem 0 1.1rem}
+.hv{display:block;width:100%;height:210px;aspect-ratio:auto;margin:0 0 1.1rem;border-radius:24px;border:1px solid #81bc3d4d;background:radial-gradient(110% 100% at 68% 45%,#1a3a24 0%,#0b1710e6 72%);box-shadow:inset 0 1px 0 #ffffff22,0 14px 34px #0009}
+.hc .btn{display:block;text-align:center;margin:0 0 .6rem;padding:.85rem 1rem;font-size:1.12rem}
+.hl{margin:1.1rem auto 0;padding:.7rem 2rem}
+.soc{padding:1.2rem 1.2rem 1.6rem}
+.about{margin-top:1.2rem}
+}
+@media(min-width:861px){.soc{right:auto;left:max(1.2rem,calc(50% - 590px + 1.2rem));bottom:1.4rem}}
 </style>
 </head>
 <body>
@@ -628,14 +643,15 @@ function autoscroll(el,speed){if(!el)return;
  const fit=()=>{const cs=getComputedStyle(el),gap=parseFloat(cs.columnGap)||0,k0=kids[0],kn=kids[kids.length-1],w=kn.offsetLeft+kn.offsetWidth-k0.offsetLeft+gap;
   if(w<=el.clientWidth+4){el.querySelectorAll("[data-clone]").forEach(n=>n.remove());el.classList.add("still");on=false;P=0;return}
   if(P&&Math.abs(w-P)<2&&el.querySelector("[data-clone]"))return;
-  const rel=P?(el.scrollLeft-P)/P:0;el.querySelectorAll("[data-clone]").forEach(n=>n.remove());el.classList.remove("still");
-  const w2=kn.offsetLeft+kn.offsetWidth-k0.offsetLeft+gap,first=el.firstChild;kids.forEach(k=>el.insertBefore(clone(k),first));kids.forEach(k=>el.appendChild(clone(k)));
-  P=el.children[kids.length].offsetLeft-el.children[0].offsetLeft;on=!reduce;pos=P*(1+(rel>0&&rel<1?rel:0));el.scrollLeft=pos;last=el.scrollLeft};
- // pri ručnom rolovaní: nekonečná slučka bez skoku a bez boja s automatikou
- el.addEventListener("scroll",()=>{if(!P)return;const x=el.scrollLeft;
-  if(Math.abs(x-last)>1.5&&!wrapping)hold=performance.now()+2200;
-  if(x>=2*P){wrapping=true;el.scrollLeft=x-P;pos=x-P}else if(x<P*.02+1&&x<P){wrapping=true;el.scrollLeft=x+P;pos=x+P}
-  last=el.scrollLeft;wrapping=false},{passive:true});
+  const rel=P?(((el.scrollLeft%P)+P)%P)/P:0;el.querySelectorAll("[data-clone]").forEach(n=>n.remove());el.classList.remove("still");
+   const first=el.firstChild;for(let r=0;r<2;r++)kids.forEach(k=>el.insertBefore(clone(k),first));for(let r=0;r<2;r++)kids.forEach(k=>el.appendChild(clone(k)));
+   P=el.children[kids.length].offsetLeft-el.children[0].offsetLeft;on=!reduce;pos=2*P+rel*P;el.scrollLeft=pos;last=el.scrollLeft};
+  // pri ručnom rolovaní: 5 kópií sady; návrat do stredu sa robí až keď rolovanie utíchne (inak na mobile na chvíľu zbelie)
+  let idle,touching=false;const norm=()=>{if(!P||touching)return;let x=el.scrollLeft;if(x>=P&&x<3*P)return;while(x>=3*P)x-=P;while(x<P)x+=P;wrapping=true;el.scrollLeft=x;pos=x;last=el.scrollLeft;wrapping=false};
+  el.addEventListener("scroll",()=>{if(!P)return;const x=el.scrollLeft;
+   if(Math.abs(x-last)>1.5&&!wrapping)hold=performance.now()+2200;
+   last=x;clearTimeout(idle);idle=setTimeout(norm,140)},{passive:true});
+  el.addEventListener("touchstart",()=>touching=true,{passive:true});["touchend","touchcancel"].forEach(e=>el.addEventListener(e,()=>{touching=false;clearTimeout(idle);idle=setTimeout(norm,400)},{passive:true}));
  const pause=()=>hold=performance.now()+2200;
  ["pointerdown","touchstart","touchmove","wheel","keydown","focusin"].forEach(e=>el.addEventListener(e,pause,{passive:true}));
  el.addEventListener("mouseenter",()=>hov=true);el.addEventListener("mouseleave",()=>hov=false);
@@ -645,7 +661,7 @@ function autoscroll(el,speed){if(!el)return;
  fit();
  (function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-t0)/1000||0);t0=t;
   if(!on||document.hidden||el.offsetParent===null||hov||t<hold){pos=el.scrollLeft;if(el.style.getPropertyValue("--sub")!=="0px")el.style.setProperty("--sub","0px");return}
-  pos+=speed*dt;if(pos>=2*P)pos-=P;el.scrollLeft=pos;last=el.scrollLeft;el.style.setProperty("--sub",(last-pos)+"px")})(0)}
+  pos+=speed*dt;if(pos>=3*P)pos-=P;el.scrollLeft=pos;last=el.scrollLeft;el.style.setProperty("--sub",(last-pos)+"px")})(0)}
 function route0(){
 fbSetup();autoscroll($("#posters"),28);autoscroll($("#logos"),45);
 // smerovanie + menu
@@ -727,7 +743,7 @@ function start3d(){if(!window.THREE)return;
  const chain=()=>{const ca=cg.attributes.position.array,da=dg.attributes.position.array,o=off*M;for(let i=0;i<N;i++){const k=Math.floor(i*8+o)%M,k2=(k+4)%M,p=sp8[k],q=sp8[k2],j=i*6;ca[j]=p.x;ca[j+1]=p.y;ca[j+2]=p.z;ca[j+3]=q.x;ca[j+4]=q.y;ca[j+5]=q.z;da[i*3]=p.x;da[i*3+1]=p.y;da[i*3+2]=p.z}cg.attributes.position.needsUpdate=true;dg.attributes.position.needsUpdate=true};
  chain();
  let mx=0,my=0,sp=.006;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- const size=()=>{const w=c.clientWidth||600,h=c.clientHeight||500;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,0,innerWidth<860?14.2:13.4);G.position.set(innerWidth<860?1.9:2.1,.3,0)};
+ const size=()=>{const w=c.clientWidth||600,h=c.clientHeight||500;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,0,innerWidth<860?11.4:13.4);G.position.set(innerWidth<860?1.7:2.1,.15,0)};
  size();addEventListener("resize",size);
  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,len=path.getLength();let vis=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(c);
  G.rotation.y=.22;R.render(S,C);c.classList.add("in");
