@@ -7,7 +7,7 @@ Statický web (index.html + JSON v `content/`), editácia cez Decap CMS na `/adm
 - **Dokumenty** sa otvárajú lokálne z `dokumenty/`.
 
 ## Chatbot
-Okienko „Opýtaj sa“ vpravo dole. Základ funguje **bez AI a bez poplatkov** – kľúčové slová + údaje z `content/*.json` (kontakt, preteky, partneri, 2 %, dokumenty). Keď nerozumie, odkáže na telefón.
+Okienko „Opýtaj sa“ vľavo dole. Základ funguje **bez AI a bez poplatkov** – kľúčové slová + údaje z `content/*.json` (kontakt, preteky, partneri, 2 %, dokumenty). Keď nerozumie, odkáže na telefón.
 
 **Voliteľne múdrejší (zadarmo):** `worker/chat.js` je Cloudflare Worker s Workers AI (bezplatný denný limit, nepýta kartu; po vyčerpaní limitu prestane odpovedať a web sa vráti k základným odpovediam – nič sa neplatí).
 1. cloudflare.com → Workers & Pages → Create Worker → vložiť obsah `worker/chat.js`.

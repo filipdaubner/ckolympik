@@ -374,9 +374,9 @@ footer{padding:3rem 0 1.4rem;background:linear-gradient(180deg,transparent,#060e
 @media(max-width:560px){.fcols{grid-template-columns:1fr 1fr}.fc:last-child{grid-column:1/-1}}
 
 /* ===== chatbot (bez AI, bez poplatkov – odpovede z obsahu webu) ===== */
-#cbt{position:fixed;right:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:.5rem;height:52px;padding:0 1.1rem 0 .9rem;border:0;border-radius:99px;background:var(--g);color:#04120a;font:800 1.05rem "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px #0009,inset 0 1px 0 #ffffff80;transition:transform .2s var(--eo)}
+#cbt{position:fixed;left:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:.5rem;height:52px;padding:0 1.1rem 0 .9rem;border:0;border-radius:99px;background:var(--g);color:#04120a;font:800 1.05rem "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px #0009,inset 0 1px 0 #ffffff80;transition:transform .2s var(--eo)}
 #cbt:active{transform:scale(.96)}#cbt svg{width:22px;height:22px;fill:none;stroke:#04120a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#cb{position:fixed;right:14px;bottom:78px;z-index:46;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 110px));display:none;flex-direction:column;background:#0b1710;border:1px solid #ffffff30;border-radius:20px;box-shadow:0 30px 80px #000c;overflow:hidden;transform-origin:bottom right}
+#cb{position:fixed;left:14px;bottom:78px;z-index:46;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 110px));display:none;flex-direction:column;background:#0b1710;border:1px solid #ffffff30;border-radius:20px;box-shadow:0 30px 80px #000c;overflow:hidden;transform-origin:bottom left}
 #cb.on{display:flex;animation:cbin .22s var(--eo)}@keyframes cbin{from{opacity:0;transform:scale(.96) translateY(8px)}}
 #cb header{position:static;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;background:linear-gradient(135deg,#1c3a14,#0b1710);border:0;border-bottom:1px solid #ffffff20;border-radius:0;box-shadow:none;max-width:none;inset:auto;margin:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 #cb header:after{display:none}#cb header b{font:800 1.25rem "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}#cb header small{display:block;color:var(--mut);font-size:.78rem}
@@ -401,13 +401,16 @@ footer{padding:3rem 0 1.4rem;background:linear-gradient(180deg,transparent,#060e
 .hero .k{font-size:.78rem;letter-spacing:.2em;margin-bottom:.4rem}
 .hero h1{font-size:clamp(3.1rem,17vw,4.8rem);line-height:.92}
 .lead{font-size:1.02rem;margin:.9rem 0 1.1rem}
-.hv{display:block;width:100%;height:210px;aspect-ratio:auto;margin:0 0 1.1rem;border-radius:24px;border:1px solid #81bc3d4d;background:radial-gradient(110% 100% at 68% 45%,#1a3a24 0%,#0b1710e6 72%);box-shadow:inset 0 1px 0 #ffffff22,0 14px 34px #0009}
+.hv{display:block;width:100%;height:230px;aspect-ratio:auto;margin:0 0 .6rem;background:none;border:0;box-shadow:none;filter:drop-shadow(0 6px 18px #000a)}
 .hc .btn{display:block;text-align:center;margin:0 0 .6rem;padding:.85rem 1rem;font-size:1.12rem}
 .hl{margin:1.1rem auto 0;padding:.7rem 2rem}
 .soc{padding:1.2rem 1.2rem 1.6rem}
 .about{margin-top:1.2rem}
 }
-@media(min-width:861px){.soc{right:auto;left:max(1.2rem,calc(50% - 590px + 1.2rem));bottom:1.4rem}}
+@media(min-width:861px){.soc{bottom:1.4rem}}
+.cta.c{justify-content:center;width:100%}.cta.c .btn{margin:0;text-align:center}
+@media(max-width:600px){.cta.c{flex-direction:column}.cta.c .btn{width:100%;overflow-wrap:anywhere;font-size:1rem;letter-spacing:.04em;padding:.8rem .6rem}}
+.cc,.cc h3,.cc p{text-align:center}
 </style>
 </head>
 <body>
@@ -518,7 +521,7 @@ function init([S,PO,PA,CA,TE,ME,DO,SE,JO]){
   $("#clenb").innerHTML=`<div class="jc glass${m.image?" img":""} rv">${m.image?`<img src="${esc(U(m.image))}" alt="Nábor nových členov" data-s="${esc(U(m.image))}">`:""}<div><p class="lead">${esc(m.lead)}</p>${(m.points||[]).length?`<ul>${m.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p>${esc(m.text)}</p>${ct.name?`<p style="margin:1rem 0 .6rem;color:var(--lime);font-weight:600">${esc(ct.name)}</p>`:""}${who}</div></div>`;
   $("#partnert").innerHTML=esc(p.title||"Staň sa partnerom").replace(/(\S+)$/,"<em>$1</em>");
   const T=p.tiers||[];
-  $("#partnerb").innerHTML=`<div class="jc glass rv"><div><p class="lead">${esc(p.lead)}</p><p>${esc(p.text)}</p></div></div>`+(T.length?`<div class="tiers">${T.map(t=>`<article class="tier glass tilt spot rv"><h3>${esc(t.name)}</h3><p class="price">${esc(t.price)}</p><ul>${(t.points||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div>${p.note?`<p class="tnote">${esc(p.note)}</p>`:""}`:"")+`<div class="jc glass rv" style="margin-top:1.4rem;text-align:center;justify-items:center"><h3>${esc(p.cta||"Dohodnime si spoluprácu")}</h3><div class="cta">${ct.phone?`<a class="btn" href="tel:${esc(tel)}">${esc(ct.phone)}</a>`:""}${ct.email?`<a class="btn gh" href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`:""}${p.link?`<a class="btn gh" href="${esc(p.link)}">${esc(p.button||"Viac")}</a>`:""}${p.offer_image?`<button class="btn gh" type="button" data-s="${esc(U(p.offer_image))}" aria-label="Ponuka spolupráce">Zobraziť ponuku ako obrázok</button>`:""}</div></div>`}
+  $("#partnerb").innerHTML=`<div class="jc glass rv"><div><p class="lead">${esc(p.lead)}</p><p>${esc(p.text)}</p></div></div>`+(T.length?`<div class="tiers">${T.map(t=>`<article class="tier glass tilt spot rv"><h3>${esc(t.name)}</h3><p class="price">${esc(t.price)}</p><ul>${(t.points||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div>${p.note?`<p class="tnote">${esc(p.note)}</p>`:""}`:"")+`<div class="jc glass rv" style="margin-top:1.4rem;text-align:center;justify-items:center"><h3>${esc(p.cta||"Dohodnime si spoluprácu")}</h3><div class="cta c">${ct.phone?`<a class="btn" href="tel:${esc(tel)}">${esc(ct.phone)}</a>`:""}${ct.email?`<a class="btn gh" href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`:""}${p.link?`<a class="btn gh" href="${esc(p.link)}">${esc(p.button||"Viac")}</a>`:""}${p.offer_image?`<button class="btn gh" type="button" data-s="${esc(U(p.offer_image))}" aria-label="Ponuka spolupráce">Zobraziť ponuku ako obrázok</button>`:""}</div></div>`}
 
  // Daruj 2 %
  {const x=JO.tax||{},b=S.billing||{},nm=x.recipient||"Cyklistický klub Olympik Trnava",rows=[["Prijímateľ",nm],["IČO",b.ico],["Sídlo",String(S.address||"").replace(/,\s*Slovensko$/,"")]].filter(r=>r[1]);
