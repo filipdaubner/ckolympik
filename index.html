@@ -248,6 +248,7 @@ footer{padding:2rem 0}
 .hlogos{display:flex;gap:.9rem;align-items:center;margin-bottom:1.5rem}
 .hlogos a,.hlogos span{display:block;height:76px;border-radius:14px}
 .hlogos img{display:block;height:100%;width:auto}
+.hlogos a:not(.wb),.hlogos span:not(.wb){height:104px}
 .hlogos .wb{background:#fff;padding:7px 9px;box-shadow:0 8px 24px #0000008c}
 .hl{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:fit-content;margin:1.6rem auto 0;padding:.9rem 2.6rem;border-radius:99px;text-decoration:none;color:#fff;text-align:center;background:linear-gradient(135deg,#81bc3d55,#ffffff14 60%,#b8e06844);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff80,0 0 40px #81bc3d77,0 18px 40px #0009;animation:none;transition:transform .2s}
 .hl:hover{transform:translateY(-3px) scale(1.03)}
@@ -378,7 +379,7 @@ footer{padding:3rem 0 1.4rem;background:linear-gradient(180deg,transparent,#060e
 @media(max-width:860px){
 .hero{min-height:auto}
 .hc{padding-top:5.6rem;padding-bottom:.4rem}
-.hlogos{margin-bottom:1rem;gap:.7rem}.hlogos a,.hlogos span{height:54px;border-radius:12px}
+.hlogos{margin-bottom:1rem;gap:.7rem}.hlogos a,.hlogos span{height:54px;border-radius:12px}.hlogos a:not(.wb),.hlogos span:not(.wb){height:78px}
 .hero .k{font-size:.78rem;letter-spacing:.2em;margin-bottom:.4rem}
 .hero h1{font-size:clamp(3.1rem,17vw,4.8rem);line-height:.92}
 .lead{font-size:1.02rem;margin:.9rem 0 1.1rem}
@@ -680,23 +681,14 @@ function start3d(){if(!window.THREE)return;
  [[M0,M1],[M0,Q0],[M1,Q1],[Q0,Q1],[Q0,P1.clone().setZ(ZC-.1)],[Q1,P1.clone().setZ(ZC-.1)],[P1.clone().setZ(ZC-.12),P2.clone().setZ(ZC-.12)],[P1.clone().setZ(ZC+.12),P2.clone().setZ(ZC+.12)]].forEach(p=>bar(p[0],p[1],LIME));
  {const cp=[],o=.46,dx=P2.x-P1.x,dy=P2.y-P1.y,l=Math.hypot(dx,dy),nx=-dy/l*o,ny=dx/l*o;[[1,P1],[-1,P2]].forEach(()=>{});for(let s=-1;s<=1;s+=2){cp.push(P1.x+nx*s,P1.y+ny*s,ZC+.12,P2.x+nx*s,P2.y+ny*s,ZC+.12)}const cg3=new THREE.BufferGeometry();cg3.setAttribute("position",new THREE.Float32BufferAttribute(cp,3));F.add(new THREE.LineSegments(cg3,ln(LIME,.8)))}
  const nodePts=[M0,M1,Q0,Q1,P1,P2];nodePts.forEach(p=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),wf(0xffffff,.85));s.position.copy(p);F.add(s)});
- // --- reťaz: uzavretá krivka, články sa po nej pohybujú
- const path=new THREE.CatmullRomCurve3([V(-3.95,1.22,ZC),V(-2.2,1.08,ZC),V(-.7,.98,ZC),V(.35,.88,ZC),V(.95,.2,ZC),V(.55,-.65,ZC),V(.25,-1.35,ZC),V(.0,-1.75,ZC),V(-.55,-1.8,ZC),V(-.95,-1.95,ZC),V(-1.45,-2.35,ZC),V(-1.1,-2.62,ZC),V(-.65,-2.35,ZC),V(-1.6,-1.45,ZC),V(-3.0,-1.12,ZC),V(-3.95,-1.12,ZC),V(-5.05,-.5,ZC),V(-5.2,.3,ZC),V(-4.7,1.0,ZC)],true,"centripetal");
- const N=96,cg=new THREE.BufferGeometry();cg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(N*6),3));F.add(new THREE.LineSegments(cg,ln(0xf4ffe0,1)));
- const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(N*3),3));
- const dc=document.createElement("canvas");dc.width=dc.height=64;const d=dc.getContext("2d"),gg=d.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,"rgba(255,255,255,1)");gg.addColorStop(.3,"rgba(255,255,255,.9)");gg.addColorStop(1,"rgba(255,255,255,0)");d.fillStyle=gg;d.fillRect(0,0,64,64);
- F.add(new THREE.Points(dg,new THREE.PointsMaterial({color:LIME,size:.2,map:new THREE.CanvasTexture(dc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
- const M=N*8,sp8=path.getSpacedPoints(M);let off=0;
- const chain=()=>{const ca=cg.attributes.position.array,da=dg.attributes.position.array,o=off*M;for(let i=0;i<N;i++){const k=Math.floor(i*8+o)%M,k2=(k+4)%M,p=sp8[k],q=sp8[k2],j=i*6;ca[j]=p.x;ca[j+1]=p.y;ca[j+2]=p.z;ca[j+3]=q.x;ca[j+4]=q.y;ca[j+5]=q.z;da[i*3]=p.x;da[i*3+1]=p.y;da[i*3+2]=p.z}cg.attributes.position.needsUpdate=true;dg.attributes.position.needsUpdate=true};
- chain();
  let mx=0,my=0,sp=.006;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const size=()=>{const w=c.clientWidth||600,h=c.clientHeight||500;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,0,innerWidth<860?11.4:13.4);G.position.set(innerWidth<860?1.7:2.1,.15,0)};
  size();addEventListener("resize",size);
- const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,len=path.getLength();let vis=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(c);
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let vis=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(c);
  G.rotation.y=.22;R.render(S,C);c.classList.add("in");
  (function tick(){requestAnimationFrame(tick);if(!vis||!$("#domov").classList.contains("on"))return;
   sp+=((.006+Math.min(sv*.0011,.25))-sp)*.08;sv*=.9;
-  if(!reduce){W.rotation.z-=sp;off=(off+sp*.92/len)%1;ring.rotation.z-=sp*.92/1.15;pu1.rotation.z-=sp*.92/.34;pu2.rotation.z-=sp*.92/.34;chain()}
+  if(!reduce){W.rotation.z-=sp;ring.rotation.z-=sp*.92/1.15;pu1.rotation.z-=sp*.92/.34;pu2.rotation.z-=sp*.92/.34}
   G.rotation.y+=((.22+mx*.5)-G.rotation.y)*.05;G.rotation.x+=((my*.3)-G.rotation.x)*.05;R.render(S,C)})()}
 </script>
 </body>
