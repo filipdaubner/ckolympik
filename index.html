@@ -248,7 +248,7 @@ footer{padding:2rem 0}
 .hlogos{display:flex;gap:.9rem;align-items:center;margin-bottom:1.5rem}
 .hlogos a,.hlogos span{display:block;height:76px;border-radius:14px}
 .hlogos img{display:block;height:100%;width:auto}
-.hlogos a:not(.wb),.hlogos span:not(.wb){height:104px}
+.hlogos a:not(.wb),.hlogos span:not(.wb){height:140px}
 .hlogos .wb{background:#fff;padding:7px 9px;box-shadow:0 8px 24px #0000008c}
 .hl{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:fit-content;margin:1.6rem auto 0;padding:.9rem 2.6rem;border-radius:99px;text-decoration:none;color:#fff;text-align:center;background:linear-gradient(135deg,#81bc3d55,#ffffff14 60%,#b8e06844);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff80,0 0 40px #81bc3d77,0 18px 40px #0009;animation:none;transition:transform .2s}
 .hl:hover{transform:translateY(-3px) scale(1.03)}
@@ -379,7 +379,7 @@ footer{padding:3rem 0 1.4rem;background:linear-gradient(180deg,transparent,#060e
 @media(max-width:860px){
 .hero{min-height:auto}
 .hc{padding-top:5.6rem;padding-bottom:.4rem}
-.hlogos{margin-bottom:1rem;gap:.7rem}.hlogos a,.hlogos span{height:54px;border-radius:12px}.hlogos a:not(.wb),.hlogos span:not(.wb){height:78px}
+.hlogos{margin-bottom:1rem;gap:.7rem}.hlogos a,.hlogos span{height:54px;border-radius:12px}.hlogos a:not(.wb),.hlogos span:not(.wb){height:104px}
 .hero .k{font-size:.78rem;letter-spacing:.2em;margin-bottom:.4rem}
 .hero h1{font-size:clamp(3.1rem,17vw,4.8rem);line-height:.92}
 .lead{font-size:1.02rem;margin:.9rem 0 1.1rem}
@@ -659,36 +659,14 @@ function start3d(){if(!window.THREE)return;
  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.5,18),wf(LIME,.85));hub.rotation.x=Math.PI/2;W.add(hub);
  const pts=[];for(let i=0;i<24;i++){const a=i*Math.PI/12,s=i%2?1:-1,b=a+s*.55,z=i%2?.18:-.18;pts.push(Math.cos(a+s*.9)*.34,Math.sin(a+s*.9)*.34,z,Math.cos(a)*2.2,Math.sin(a)*2.2,0);pts.push(Math.cos(a-s*.9)*.34,Math.sin(a-s*.9)*.34,-z,Math.cos(a)*2.2,Math.sin(a)*2.2,0)}
  const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));W.add(new THREE.LineSegments(sg,ln(GRN,.6)));
- // kazeta: ozubené koliesko, ktoré sa točí s kolesom
- const sprocket=(r,teeth,col,o)=>{const g=new THREE.Group(),p=[];for(let i=0;i<teeth*2;i++){const a=i*Math.PI/teeth,rr=i%2?r*.9:r*1.05,b=(i+1)*Math.PI/teeth,r2=(i+1)%2?r*.9:r*1.05;p.push(Math.cos(a)*rr,Math.sin(a)*rr,0,Math.cos(b)*r2,Math.sin(b)*r2,0)}
-  const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(p,3));g.add(new THREE.LineSegments(gg,ln(col,o)));
-  const sp=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5;sp.push(Math.cos(a)*r*.25,Math.sin(a)*r*.25,0,Math.cos(a+.3)*r*.85,Math.sin(a+.3)*r*.85,0)}
-  const sg2=new THREE.BufferGeometry();sg2.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));g.add(new THREE.LineSegments(sg2,ln(col,o*.6)));
-  g.add(new THREE.Mesh(new THREE.RingGeometry(r*.55,r*.62,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:o*.5,side:2,wireframe:true})));return g};
- const cass=sprocket(.92,18,LIME,.95);cass.position.z=ZC;W.add(cass);
- [.78,.66,.56,.47,.4].forEach((r,i)=>{const s=sprocket(r,Math.max(10,16-i*2),i%2?GRN:LIME,.55);s.position.z=ZC-.08*(i+1);W.add(s)});
- // kotúčová brzda s drážkami
- {const rt=new THREE.Mesh(new THREE.RingGeometry(1.05,1.5,56,2),wf(LIME,.18));rt.position.z=ZC+.22;W.add(rt);const dd=[];for(let i=0;i<24;i++){const a=i*Math.PI/12;dd.push(Math.cos(a)*1.12,Math.sin(a)*1.12,ZC+.22,Math.cos(a+.18)*1.42,Math.sin(a+.18)*1.42,ZC+.22)}const dg2=new THREE.BufferGeometry();dg2.setAttribute("position",new THREE.Float32BufferAttribute(dd,3));W.add(new THREE.LineSegments(dg2,ln(GRN,.4)))}
- // --- predný prevodník + koliesko prehadzovačky
- const ring=sprocket(1.15,22,LIME,.95);ring.position.set(-3.95,.05,ZC);F.add(ring);
- const crank=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-3.95,.05,ZC+.1),new THREE.Vector3(-4.5,-1.55,ZC+.2)]);F.add(new THREE.Line(crank,ln(GRN,.9)));
- const P1=new THREE.Vector3(-.3,-1.55,ZC),P2=new THREE.Vector3(-1.1,-2.25,ZC);
- const pu1=sprocket(.34,9,LIME,1),pu2=sprocket(.34,9,LIME,1);pu1.position.copy(P1);pu2.position.copy(P2);F.add(pu1);F.add(pu2);
- // prehadzovačka: upevnenie na osi, paralelogram, klietka
- const bar=(a,b,col,o)=>{F.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),ln(col,o||.95)))};
- const V=(x,y,z)=>new THREE.Vector3(x,y,z);
- const M0=V(.05,-.45,ZC-.2),M1=V(.5,-.95,ZC-.25),Q0=V(-.1,-1.25,ZC-.3),Q1=V(.45,-1.7,ZC-.32);
- [[M0,M1],[M0,Q0],[M1,Q1],[Q0,Q1],[Q0,P1.clone().setZ(ZC-.1)],[Q1,P1.clone().setZ(ZC-.1)],[P1.clone().setZ(ZC-.12),P2.clone().setZ(ZC-.12)],[P1.clone().setZ(ZC+.12),P2.clone().setZ(ZC+.12)]].forEach(p=>bar(p[0],p[1],LIME));
- {const cp=[],o=.46,dx=P2.x-P1.x,dy=P2.y-P1.y,l=Math.hypot(dx,dy),nx=-dy/l*o,ny=dx/l*o;[[1,P1],[-1,P2]].forEach(()=>{});for(let s=-1;s<=1;s+=2){cp.push(P1.x+nx*s,P1.y+ny*s,ZC+.12,P2.x+nx*s,P2.y+ny*s,ZC+.12)}const cg3=new THREE.BufferGeometry();cg3.setAttribute("position",new THREE.Float32BufferAttribute(cp,3));F.add(new THREE.LineSegments(cg3,ln(LIME,.8)))}
- const nodePts=[M0,M1,Q0,Q1,P1,P2];nodePts.forEach(p=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),wf(0xffffff,.85));s.position.copy(p);F.add(s)});
  let mx=0,my=0,sp=.006;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- const size=()=>{const w=c.clientWidth||600,h=c.clientHeight||500;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,0,innerWidth<860?11.4:13.4);G.position.set(innerWidth<860?1.7:2.1,.15,0)};
+ const size=()=>{const w=c.clientWidth||600,h=c.clientHeight||500;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,0,innerWidth<860?11.4:13.4);G.position.set(innerWidth<860?0:2.1,.15,0)};
  size();addEventListener("resize",size);
  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let vis=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(c);
  G.rotation.y=.22;R.render(S,C);c.classList.add("in");
  (function tick(){requestAnimationFrame(tick);if(!vis||!$("#domov").classList.contains("on"))return;
   sp+=((.006+Math.min(sv*.0011,.25))-sp)*.08;sv*=.9;
-  if(!reduce){W.rotation.z-=sp;ring.rotation.z-=sp*.92/1.15;pu1.rotation.z-=sp*.92/.34;pu2.rotation.z-=sp*.92/.34}
+  if(!reduce){W.rotation.z-=sp}
   G.rotation.y+=((.22+mx*.5)-G.rotation.y)*.05;G.rotation.x+=((my*.3)-G.rotation.x)*.05;R.render(S,C)})()}
 </script>
 </body>
